@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Fashion vs. Moda Sustentável: O Verdadeiro Custo das Nossas Roupas | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Conteúdo do Artigo */
+        .article-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: var(--light-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #2c2828;/*altero aqui*/
+            font-size: 0.95rem;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .article-hero-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .article-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border: 4px solid var(--accent-color);/*altero aqui*/
+            border-radius: 8px;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+        }
+
+        .article-body h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .article-body h3 {
+            color: var(--secondary-color);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Elementos Específicos do Artigo */
+        .fashion-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            /*border-top: 4px solid var(--accent-color); altero aqui*/
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Comparação Fast Fashion vs Sustentável */
+        .comparison-section {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fast-fashion, .sustainable-fashion {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .fast-fashion {
+            background: #ffe8e8;
+          /*  border-left: 4px solid #ff4444; altero aqui*/
+        }
+
+        .sustainable-fashion {
+            background: #e8f5e8;
+          /*  border-left: 4px solid var(--primary-color); altero aqui*/
+        }
+
+        .fast-fashion h3, .sustainable-fashion h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Impacto Visual */
+        .impact-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .impact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Ciclo de Vida */
+        .lifecycle {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .lifecycle-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .lifecycle-step {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            background: var(--accent-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 0.5rem;
+        }
+
+        /* Alternativas Sustentáveis */
+        .alternatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .alternative-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+           /* border-left: 4px solid var(--accent-color); altero aqui */
+        }
+
+        .alternative-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .alternative-icon {
+            font-size: 2rem;
+        }
+
+        .alternative-card h3 {
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        /* Marcas Sustentáveis */
+        .brands-showcase {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: rgb(255, 255, 255);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        .brands-showcase h3{
+            color: (var(--text-light));
+        }
+          
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .brand-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Guia do Consumidor */
+        .consumer-guide {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .guide-step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tabela de Comparação */
+        .fashion-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .fashion-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .fashion-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .fashion-table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        .negative {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        .positive {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Checklist Interativo */
+        .wardrobe-checklist {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist-item.checked {
+            background: #e8f5e8;
+            border-radius: 5px;
+        }
+
+        .checklist-item.checked .checklist-text {
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .article-tag {
+            background: #f0f8ff;
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .article-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            background: var(--light-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .article-hero-image {
+                height: 300px;
+            }
+
+            .fashion-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .impact-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .lifecycle-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .alternatives-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .guide-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .article-actions {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .article-content {
+                padding: 1.5rem;
+            }
+
+            .article-hero-image {
+                height: 250px;
+            }
+
+            .fashion-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .lifecycle-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fashion-table {
+                font-size: 0.9rem;
+            }
+
+            .fashion-table th,
+            .fashion-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-container {
+                padding: 0 15px;
+            }
+
+            .article-content {
+                padding: 1rem;
+            }
+
+            .article-title {
+                font-size: 1.6rem;
+            }
+
+            .article-body {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Artigo -->
+    <div class="article-container">
+        <article>
+            <header class="article-header">
+                <span class="article-category">Moda Sustentável</span>
+                <h1 class="article-title">Fast Fashion vs. Moda Sustentável: O Verdadeiro Custo das Nossas Roupas</h1>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">FL</div>
+                        <span>Por Fernanda Lima</span>
+                    </div>
+                    <span>📅 1 de Maio, 2023</span>
+                    <span>⏱️ 10 min de leitura</span>
+                </div>
+            </header>
+
+            <div class="article-hero-image">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Fast Fashion vs Moda Sustentável">
+            </div>
+
+            <div class="article-content">
+                <div class="article-intro">
+                    <strong>Descubra o impacto real por trás das etiquetas de preço baixo e como a moda sustentável está revolucionando a forma como nos vestimos, combinando estilo, consciência ambiental e justiça social.</strong>
+                </div>
+
+                <div class="article-body">
+                    <p>Enquanto as grandes redes de fast fashion nos seduzem com preços cada vez mais baixos e coleções que mudam semanalmente, o verdadeiro custo dessas roupas vai muito além do valor na etiqueta. A moda é a segunda indústria mais poluente do mundo, perdendo apenas para o petróleo, e seu impacto social é igualmente alarmante.</p>
+
+                    <div class="fashion-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">20</div>
+                            <div class="stat-label">peças compradas por pessoa/ano em média</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">8%</div>
+                            <div class="stat-label">das emissões globais de gases de efeito estufa</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">93bi</div>
+                            <div class="stat-label">m³ de água consumidos anualmente</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">das roupas vão para aterros anualmente</div>
+                        </div>
+                    </div>
+
+                    <h2>O Que é Fast Fashion?</h2>
+
+                    <p>Fast fashion é um modelo de negócio baseado na produção rápida e barata de roupas que imitam as últimas tendências das passarelas. Caracteriza-se por:</p>
+
+                    <ul>
+                        <li><strong>Ciclos ultra-rápidos:</strong> Novas coleções a cada 2-3 semanas</li>
+                        <li><strong>Preços baixíssimos:</strong> Roupas com preço abaixo do custo real</li>
+                        <li><strong>Qualidade comprometida:</strong> Peças feitas para durar pouco tempo</li>
+                        <li><strong>Produção em massa:</strong> Milhões de unidades de cada modelo</li>
+                    </ul>
+
+                    <div class="comparison-section">
+                        <h3>⚖️ Fast Fashion vs. Moda Sustentável</h3>
+                        <div class="comparison-grid">
+                            <div class="fast-fashion">
+                                <h3>❌ Fast Fashion</h3>
+                                <ul>
+                                    <li>Produção em países com mão de obra barata</li>
+                                    <li>Uso intensivo de recursos naturais</li>
+                                    <li>Poluição de água e solo com químicos tóxicos</li>
+                                    <li>Condições de trabalho precárias</li>
+                                    <li>Roupas descartáveis e de baixa qualidade</li>
+                                    <li>Foco no consumo impulsivo</li>
+                                </ul>
+                            </div>
+                            <div class="sustainable-fashion">
+                                <h3>✅ Moda Sustentável</h3>
+                                <ul>
+                                    <li>Produção local e artesanal</li>
+                                    <li>Uso de materiais orgânicos e reciclados</li>
+                                    <li>Processos de tingimento naturais</li>
+                                    <li>Salários justos e condições dignas</li>
+                                    <li>Peças atemporais e duráveis</li>
+                                    <li>Foco na qualidade e longevidade</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>O Impacto Ambiental da Fast Fashion</h2>
+
+                    <div class="impact-visual">
+                        <div class="impact-card">
+                            <div class="impact-icon">💧</div>
+                            <h4>Água</h4>
+                            <p>Uma camiseta de algodão consome 2.700 litros de água - o que uma pessoa bebe em 2 anos e meio</p>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-icon">🏭</div>
+                            <h4>Poluição</h4>
+                            <p>20% da poluição industrial da água vem do tratamento e tingimento têxtil</p>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-icon">🗑️</div>
+                            <h4>Resíduos</h4>
+                            <p>92 milhões de toneladas de resíduos têxteis são gerados anualmente</p>
+                        </div>
+                        <div class="impact-card">
+                            <div class="impact-icon">🌫️</div>
+                            <h4>Emissões</h4>
+                            <p>A indústria da moda emite mais carbono que voos internacionais e transporte marítimo juntos</p>
+                        </div>
+                    </div>
+
+                    <h2>O Ciclo de Vida de uma Peça de Roupa</h2>
+
+                    <div class="lifecycle">
+                        <h3>🔄 Da Matéria-Prima ao Descarte</h3>
+                        <div class="lifecycle-steps">
+                            <div class="lifecycle-step">
+                                <div class="step-number">1</div>
+                                <h5>Produção</h5>
+                                <p>Cultivo/extração de matéria-prima</p>
+                            </div>
+                            <div class="lifecycle-step">
+                                <div class="step-number">2</div>
+                                <h5>Manufactura</h5>
+                                <p>Fiação, tecelagem, tingimento</p>
+                            </div>
+                            <div class="lifecycle-step">
+                                <div class="step-number">3</div>
+                                <h5>Transporte</h5>
+                                <p>Distribuição global</p>
+                            </div>
+                            <div class="lifecycle-step">
+                                <div class="step-number">4</div>
+                                <h5>Uso</h5>
+                                <p>Lavagem e manutenção</p>
+                            </div>
+                            <div class="lifecycle-step">
+                                <div class="step-number">5</div>
+                                <h5>Descarte</h5>
+                                <p>Aterro ou incineração</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Alternativas Sustentáveis</h2>
+
+                    <div class="alternatives-grid">
+                        <!-- Moda Circular -->
+                        <div class="alternative-card">
+                            <div class="alternative-header">
+                                <div class="alternative-icon">🔄</div>
+                                <h3>Moda Circular</h3>
+                            </div>
+                            <p>Sistema onde os materiais são mantidos em uso pelo maior tempo possível através de reutilização, reparo e reciclagem.</p>
+                            <p><strong>Exemplos:</strong> Marcas com programas de take-back, upcycling de resíduos têxteis, peças modulares.</p>
+                        </div>
+
+                        <!-- Têxteis Sustentáveis -->
+                        <div class="alternative-card">
+                            <div class="alternative-header">
+                                <div class="alternative-icon">🌿</div>
+                                <h3>Têxteis Sustentáveis</h3>
+                            </div>
+                            <p>Materiais com menor impacto ambiental em sua produção e processamento.</p>
+                            <p><strong>Exemplos:</strong> Algodão orgânico, linho, cânhamo, Tencel, fibras recicladas, Piñatex (couro de abacaxi).</p>
+                        </div>
+
+                        <!-- Slow Fashion -->
+                        <div class="alternative-card">
+                            <div class="alternative-header">
+                                <div class="alternative-icon">🐌</div>
+                                <h3>Slow Fashion</h3>
+                            </div>
+                            <p>Abordagem consciente que valoriza qualidade, transparência e atemporalidade sobre quantidade e tendências passageiras.</p>
+                            <p><strong>Exemplos:</strong> Marcas com produção limitada, peças clássicas, artesanato local.</p>
+                        </div>
+                    </div>
+
+                    <h2>Marcas que Fazem a Diferença</h2>
+
+                    <div class="brands-showcase">
+                        <h3>🌟 Pioneiras da Moda Sustentável</h3>
+                        <div class="brands-grid">
+                            <div class="brand-card">
+                                <h4>Patagônia</h4>
+                                <p>Reparação gratuita, materiais reciclados, 1% para o planeta</p>
+                            </div>
+                            <div class="brand-card">
+                                <h4>Veja</h4>
+                                <p>Algodão orgânico, couro vegetal, comércio justo</p>
+                            </div>
+                            <div class="brand-card">
+                                <h4>Reformation</h4>
+                                <p>Carbono neutro, fibras sustentáveis, transparência total</p>
+                            </div>
+                            <div class="brand-card">
+                                <h4>Stella McCartney</h4>
+                                <p>Livre de couro e pele, inovação em materiais sustentáveis</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Comparação Detalhada</h2>
+
+                    <table class="fashion-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Fast Fashion</th>
+                                <th>Moda Sustentável</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Durabilidade</td>
+                                <td class="negative">3-10 lavagens</td>
+                                <td class="positive">Anos de uso</td>
+                            </tr>
+                            <tr>
+                                <td>Custo por Uso</td>
+                                <td class="negative">Alto (considerando durabilidade)</td>
+                                <td class="positive">Baixo (investimento a longo prazo)</td>
+                            </tr>
+                            <tr>
+                                <td>Impacto Ambiental</td>
+                                <td class="negative">Extremamente alto</td>
+                                <td class="positive">Minimizado ou regenerativo</td>
+                            </tr>
+                            <tr>
+                                <td>Condições de Trabalho</td>
+                                <td class="negative">Frequentemente exploratórias</td>
+                                <td class="positive">Justas e transparentes</td>
+                            </tr>
+                            <tr>
+                                <td>Transparência</td>
+                                <td class="negative">Baixa ou inexistente</td>
+                                <td class="positive">Total da cadeia produtiva</td>
+                            </tr>
+                            <tr>
+                                <td>Valor Social</td>
+                                <td class="negative">Consumo desenfreado</td>
+                                <td class="positive">Consciência e educação</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Guia do Consumidor Consciente</h2>
+
+                    <div class="consumer-guide">
+                        <h3>🛍️ Como Fazer Escolhas Mais Sustentáveis</h3>
+                        <div class="guide-steps">
+                            <div class="guide-step">
+                                <div class="step-icon">❓</div>
+                                <h4>Pergunte-se</h4>
+                                <p>"Vou usar isso pelo menos 30 vezes?" Se a resposta for não, não compre.</p>
+                            </div>
+                            <div class="guide-step">
+                                <div class="step-icon">🏷️</div>
+                                <h4>Leia as Etiquetas</h4>
+                                <p>Prefira fibras naturais, orgânicas ou recicladas. Evite poliéster virgem.</p>
+                            </div>
+                            <div class="guide-step">
+                                <div class="step-icon">🔍</div>
+                                <h4>Pesquise as Marcas</h4>
+                                <p>Busque transparência sobre condições de trabalho e práticas ambientais.</p>
+                            </div>
+                            <div class="guide-step">
+                                <div class="step-icon">♻️</div>
+                                <h4>Compre de Segunda Mão</h4>
+                                <p>Brechós e plataformas de usados são ótimas alternativas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Checklist do Guarda-Roupa Sustentável</h2>
+
+                    <div class="wardrobe-checklist">
+                        <h3>✅ Transforme Seus Hábitos</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1">
+                            <label for="check1" class="checklist-text">Fazer um inventário do que já tenho no guarda-roupa</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2">
+                            <label for="check2" class="checklist-text">Aprender a costurar para fazer pequenos reparos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3">
+                            <label for="check3" class="checklist-text">Organizar trocas de roupas com amigos</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4">
+                            <label for="check4" class="checklist-text">Pesquisar sobre cuidados adequados para cada tecido</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check5">
+                            <label for="check5" class="checklist-text">Doar ou vender peças que não uso há mais de 1 ano</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check6">
+                            <label for="check6" class="checklist-text">Investir em peças atemporais de qualidade</label>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>💡 O Poder da Sua Escolha</h3>
+                        <p>"Cada vez que você gasta dinheiro, está votando no tipo de mundo que quer ver. Suas escolhas de moda têm o poder de transformar não apenas seu guarda-roupa, mas toda uma indústria."</p>
+                        <p><em>- Anna Lappe, Ativista Ambiental</em></p>
+                    </div>
+
+                    <h2>O Futuro da Moda</h2>
+
+                    <p>A revolução da moda sustentável já começou e está ganhando força. Tecnologias como impressão 3D de roupas, tecidos cultivados em laboratório e blockchain para rastreabilidade estão transformando a indústria.</p>
+
+                    <p>O conceito de "moda como serviço" - onde você assina peças em vez de comprá-las - e o crescimento do mercado de segunda mão (que deve superar o fast fashion até 2029) mostram que o consumo consciente é mais do que uma tendência: é o futuro.</p>
+
+                    <h2>Conclusão: Além da Etiqueta</h2>
+
+                    <p>O verdadeiro custo de uma peça de roupa vai muito além do preço na etiqueta. Inclui a água contaminada, o carbono emitido, as vidas exploradas e os recursos naturais esgotados. A moda sustentável nos convida a repensar nossa relação com as roupas, valorizando a qualidade sobre a quantidade, a história sobre a novidade, o significado sobre o status.</p>
+
+                    <p>Cada peça que escolhemos vestir carrega consigo uma história - que história você quer contar? A de exploração e desperdício, ou a de cuidado, beleza e respeito?</p>
+
+                    <p>Lembre-se: a moda mais sustentável é aquela que já está no seu guarda-roupa. Cuide bem das suas roupas, repare quando necessário e, quando precisar de algo novo, faça uma escolha consciente. Seu estilo pode ser tão único quanto seu compromisso com um mundo melhor.</p>
+
+                    <div class="article-tags">
+                        <a href="#" class="article-tag">#FastFashion</a>
+                        <a href="#" class="article-tag">#ModaSustentável</a>
+                        <a href="#" class="article-tag">#SlowFashion</a>
+                        <a href="#" class="article-tag">#ConsumoConsciente</a>
+                        <a href="#" class="article-tag">#ModaCircular</a>
+                        <a href="#" class="article-tag">#Sustentabilidade</a>
+                    </div>
+
+                    <div class="article-actions">
+                        <a href="artigos.html" class="back-btn">← Voltar para Artigos</a>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn">📤 Compartilhar</a>
+                            <a href="#" class="share-btn">💾 Salvar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: luizfernando@sustentamais.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Checklist interativo
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const item = this.closest('.checklist-item');
+                if (this.checked) {
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

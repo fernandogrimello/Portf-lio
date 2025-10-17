@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dicas Práticas | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #b8860b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Conteúdo da Página */
+        .tips-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .page-section {
+            margin-bottom: 3rem;
+        }
+
+        .page-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 10px;
+        }
+
+        .intro-text h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Grid de Categorias */
+        .tips-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tip-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            /*border-left: 5px solid var(--accent-color);*/
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .tip-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .tip-text {
+            flex: 1;
+        }
+
+        .tip-text strong {
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Seção de Dicas Rápidas */
+        .quick-tips {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .quick-tips h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .quick-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .quick-tip {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .quick-tip-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Seção de Download */
+        .download-section {
+            text-align: center;
+            padding: 3rem;
+            background: var(--light-color);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .download-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .download-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 25px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            margin-top: 2rem;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Navegação entre páginas */
+        .page-navigation {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .page-navigation a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .page-navigation a:hover {
+            background: var(--primary-color);
+        }
+
+        .current-page {
+            background: var(--primary-color) !important;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .page-hero {
+                padding: 3rem 1rem;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tips-content {
+                padding: 2rem;
+            }
+
+            .tips-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-tips {
+                padding: 2rem;
+            }
+
+            .quick-tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            .tip-category {
+                padding: 1.5rem;
+            }
+
+            .tips-list li {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .download-options {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .back-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tips-content {
+                padding: 1.5rem;
+            }
+
+            .quick-tips {
+                padding: 1.5rem;
+            }
+
+            .download-section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .tips-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html" style="color: var(--accent-color);">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>30 Dicas Práticas de Sustentabilidade</h1>
+            <p>Pequenas ações que fazem uma grande diferença no seu dia a dia</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <div class="tips-content">
+            <!-- Introdução -->
+            <div class="intro-text">
+                <h3>💚 Transforme seus hábitos, transforme o mundo!</h3>
+                <p>Cada pequena ação conta quando se trata de preservar nosso planeta. Aqui estão 30 dicas práticas organizadas por categoria para você começar hoje mesmo sua jornada sustentável.</p>
+            </div>
+
+            <!-- Grid de Categorias -->
+            <div class="tips-categories">
+                <!-- Categoria 1: Na Cozinha -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">🍽️</div>
+                        Na Cozinha
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">1</div>
+                            <div class="tip-text">
+                                <strong>Use sacolas reutilizáveis</strong>
+                                Evite plásticos descartáveis nas compras
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">2</div>
+                            <div class="tip-text">
+                                <strong>Compre a granel</strong>
+                                Reduza embalagens desnecessárias
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">3</div>
+                            <div class="tip-text">
+                                <strong>Planeje as refeições</strong>
+                                Evite o desperdício de alimentos
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">4</div>
+                            <div class="tip-text">
+                                <strong>Aproveite os alimentos integralmente</strong>
+                                Talos e cascas podem virar delícias
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">5</div>
+                            <div class="tip-text">
+                                <strong>Use panos de prato</strong>
+                                Substitua papel toalha
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">6</div>
+                            <div class="tip-text">
+                                <strong>Prefira produtos de limpeza ecológicos</strong>
+                                Ou faça os seus próprios
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 2: Economia de Água -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">💧</div>
+                        Economia de Água
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">7</div>
+                            <div class="tip-text">
+                                <strong>Tome banhos mais curtos</strong>
+                                Cada minuto conta
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">8</div>
+                            <div class="tip-text">
+                                <strong>Feche a torneira</strong>
+                                Ao escovar os dentes ou lavar louça
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">9</div>
+                            <div class="tip-text">
+                                <strong>Conserte vazamentos</strong>
+                                Uma torneira pingando desperdiça litros por dia
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">10</div>
+                            <div class="tip-text">
+                                <strong>Reaproveite a água</strong>
+                                Da chuva ou do ar condicionado
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 3: Energia -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">⚡</div>
+                        Energia
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">11</div>
+                            <div class="tip-text">
+                                <strong>Troque por lâmpadas LED</strong>
+                                Consomem até 80% menos energia
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">12</div>
+                            <div class="tip-text">
+                                <strong>Desligue aparelhos da tomada</strong>
+                                Evite o modo stand-by
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">13</div>
+                            <div class="tip-text">
+                                <strong>Use a luz natural</strong>
+                                Abra as janelas durante o dia
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">14</div>
+                            <div class="tip-text">
+                                <strong>Opte por energias renováveis</strong>
+                                Considere painéis solares
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 4: Consumo Consciente -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">🛍️</div>
+                        Consumo Consciente
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">15</div>
+                            <div class="tip-text">
+                                <strong>Pense antes de comprar</strong>
+                                Você realmente precisa?
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">16</div>
+                            <div class="tip-text">
+                                <strong>Prefira produtos duráveis</strong>
+                                Invista em qualidade
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">17</div>
+                            <div class="tip-text">
+                                <strong>Conserte em vez de descartar</strong>
+                                Dê nova vida aos objetos
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">18</div>
+                            <div class="tip-text">
+                                <strong>Compre de segunda mão</strong>
+                                Brechós e feiras de usados
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">19</div>
+                            <div class="tip-text">
+                                <strong>Evite descartáveis</strong>
+                                Canudos, copos e talheres
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 5: Resíduos -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">♻️</div>
+                        Resíduos
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">20</div>
+                            <div class="tip-text">
+                                <strong>Separe o lixo reciclável</strong>
+                                Conheça as regras da sua cidade
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">21</div>
+                            <div class="tip-text">
+                                <strong>Faça compostagem</strong>
+                                Transforme restos em adubo
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">22</div>
+                            <div class="tip-text">
+                                <strong>Reduza o uso de plástico</strong>
+                                Prefira vidro e metal
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">23</div>
+                            <div class="tip-text">
+                                <strong>Recuse embalagens desnecessárias</strong>
+                                Peça sem plástico
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 6: Mobilidade -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">🚗</div>
+                        Mobilidade
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">24</div>
+                            <div class="tip-text">
+                                <strong>Use transporte público</strong>
+                                Ou caminhe/ande de bicicleta
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">25</div>
+                            <div class="tip-text">
+                                <strong>Faça carona solidária</strong>
+                                Divida o carro com colegas
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">26</div>
+                            <div class="tip-text">
+                                <strong>Mantenha o carro regulado</strong>
+                                Melhora o consumo de combustível
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Categoria 7: Estilo de Vida -->
+                <div class="tip-category">
+                    <h3>
+                        <div class="category-icon">🌱</div>
+                        Estilo de Vida
+                    </h3>
+                    <ul class="tips-list">
+                        <li>
+                            <div class="tip-number">27</div>
+                            <div class="tip-text">
+                                <strong>Plante uma horta</strong>
+                                Mesmo que seja em vasos
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">28</div>
+                            <div class="tip-text">
+                                <strong>Consuma alimentos locais</strong>
+                                Reduza a pegada de carbono
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">29</div>
+                            <div class="tip-text">
+                                <strong>Reduza o consumo de carne</strong>
+                                Experimente refeições vegetarianas
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tip-number">30</div>
+                            <div class="tip-text">
+                                <strong>Eduque e inspire</strong>
+                                Compartilhe conhecimento sobre sustentabilidade
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Dicas Rápidas -->
+            <div class="quick-tips">
+                <h3>⚡ Dicas Rápidas para Hoje</h3>
+                <div class="quick-tips-grid">
+                    <div class="quick-tip">
+                        <div class="quick-tip-icon">💡</div>
+                        <p>Troque uma lâmpada por LED</p>
+                    </div>
+                    <div class="quick-tip">
+                        <div class="quick-tip-icon">🚰</div>
+                        <p>Feche a torneira ao escovar os dentes</p>
+                    </div>
+                    <div class="quick-tip">
+                        <div class="quick-tip-icon">🛍️</div>
+                        <p>Recuse um plástico descartável</p>
+                    </div>
+                    <div class="quick-tip">
+                        <div class="quick-tip-icon">📱</div>
+                        <p>Desligue um aparelho da tomada</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Download -->
+            <div class="download-section">
+                <h3>📥 Leve essas dicas com você!</h3>
+                <p>Baixe nossa lista completa de dicas em PDF para consultar quando precisar</p>
+                <div class="download-options">
+                    <a href="#" class="download-btn">
+                        📄 Baixar PDF
+                    </a>
+                    <a href="#" class="download-btn">
+                        📱 Versão Mobile
+                    </a>
+                    <a href="#" class="download-btn">
+                        🖨️ Versão Impressão
+                    </a>
+                </div>
+            </div>
+
+            <!-- Convite Final -->
+            <div class="intro-text" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+                <h3>🌟 Comece hoje sua jornada sustentável!</h3>
+                <p>Escolha 3 dicas para implementar esta semana e compartilhe seu progresso conosco nas redes sociais usando a hashtag #SustentabilidadeNaPrática</p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="contato.html" class="btn" style="background: white; color: var(--primary-color);">Compartilhar Minha Jornada</a>
+                </div>
+            </div>
+
+            <!-- Botão Voltar -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="index.html" class="back-btn">← Voltar para a Página Inicial</a>
+            </div>
+        </div>
+
+        <!-- Navegação entre páginas -->
+        <div class="page-navigation">
+            <a href="index.html">1</a>
+            <a href="sobre.html">2</a>
+            <a href="artigos.html">3</a>
+            <a href="dicas.html" class="current-page">4</a>
+            <a href="contato.html">5</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: fernando@sustenta+.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

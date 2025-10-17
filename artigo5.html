@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo da Reciclagem Doméstica: Como Separar Corretamente | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Conteúdo do Artigo */
+        .article-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: var(--text-light); /*altero aqui*/
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #302d2d;
+            font-size: 0.95rem;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .article-hero-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .article-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border: 4px solid var(--accent-color); /*altero aqui*/
+            border-radius: 8px;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+        }
+
+        .article-body h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .article-body h3 {
+            color: var(--secondary-color);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Elementos Específicos do Artigo */
+        .recycling-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            /*border-top: 4px solid var(--accent-color);*/
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Guia de Cores */
+        .color-guide {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .color-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .color-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Materiais Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .material-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            /*border-left: 4px solid;*/  /*altero aqui*/
+        }
+
+        .material-card.plastico { border-left-color: #FFD700; }
+        .material-card.papel { border-left-color: #0000FF; }
+        .material-card.vidro { border-left-color: #008000; }
+        .material-card.metal { border-left-color: #808080; }
+        .material-card.organico { border-left-color: #8B4513; }
+
+        .material-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .material-icon {
+            font-size: 2rem;
+        }
+
+        .material-card h3 {
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        .do-dont {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .do, .dont {
+            padding: 0.1rem;
+            border-radius: 8px;
+        }
+
+        .do {
+            background: #e8f5e8;
+            /*border-left: 4px solid var(--primary-color); altero aqui*/
+        }
+
+        .dont {
+            background: #ffe8e8;
+           /* border-left: 4px solid #ff4444; altero aqui*/
+        }
+
+        .do h4, .dont h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Estação de Reciclagem */
+        .recycling-station {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .station-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .bin {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .bin-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Checklist Interativo */
+        .checklist {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist-item.checked {
+            background: #e8f5e8;
+            border-radius: 5px;
+        }
+
+        .checklist-item.checked .checklist-text {
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        /* Tabela de Simbolos */
+        .symbols-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .symbols-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .symbols-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .symbols-table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        .symbol {
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .common-mistakes {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .mistake-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .mistake-icon {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .article-tag {
+            background: #f0f8ff;
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .article-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            background: var(--light-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .article-hero-image {
+                height: 300px;
+            }
+
+            .recycling-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .do-dont {
+                grid-template-columns: 1fr;
+            }
+
+            .station-visual {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .article-actions {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .article-content {
+                padding: 1.5rem;
+            }
+
+            .article-hero-image {
+                height: 250px;
+            }
+
+            .recycling-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-items {
+                grid-template-columns: 1fr;
+            }
+
+            .station-visual {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-container {
+                padding: 0 15px;
+            }
+
+            .article-content {
+                padding: 1rem;
+            }
+
+            .article-title {
+                font-size: 1.6rem;
+            }
+
+            .article-body {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Artigo -->
+    <div class="article-container">
+        <article>
+            <header class="article-header">
+                <span class="article-category">Reciclagem</span>
+                <h1 class="article-title">Guia Completo da Reciclagem Doméstica: Como Separar Corretamente</h1>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">PO</div>
+                        <span>Por Pedro Oliveira</span>
+                    </div>
+                    <span>📅 5 de Maio, 2025</span>
+                    <span>⏱️ 8 min de leitura</span>
+                </div>
+            </header>
+
+            <div class="article-hero-image">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Reciclagem doméstica e separação de resíduos">
+            </div>
+
+            <div class="article-content">
+                <div class="article-intro">
+                    <strong>Aprenda a separar corretamente seus resíduos domésticos com este guia prático. Descubra os segredos para uma reciclagem eficiente que faz diferença para o meio ambiente e para sua comunidade.</strong>
+                </div>
+
+                <div class="article-body">
+                    <p>A reciclagem doméstica é uma das formas mais simples e eficazes de contribuir para a preservação ambiental. No entanto, muitas pessoas ainda têm dúvidas sobre como separar corretamente os diferentes tipos de materiais. Este guia completo vai te ensinar tudo o que você precisa saber para transformar sua casa em um exemplo de sustentabilidade.</p>
+
+                    <div class="recycling-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">4%</div>
+                            <div class="stat-label">do lixo brasileiro é reciclado</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50kg</div>
+                            <div class="stat-label">de papel reciclado salva 1 árvore</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">80%</div>
+                            <div class="stat-label">redução de energia com alumínio reciclado</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1.000 anos</div>
+                            <div class="stat-label">para o vidro se decompor</div>
+                        </div>
+                    </div>
+
+                    <h2>Por que Separar o Lixo?</h2>
+
+                    <h3>🌍 Impacto Ambiental</h3>
+                    <ul>
+                        <li><strong>Economia de recursos naturais:</strong> Reduz a extração de matéria-prima virgem</li>
+                        <li><strong>Redução de poluição:</strong> Diminui a contaminação do solo e água</li>
+                        <li><strong>Economia de energia:</strong> Processo de reciclagem consome menos energia</li>
+                        <li><strong>Redução de gases:</strong> Menor emissão de gases do efeito estufa</li>
+                    </ul>
+
+                    <h3>💰 Impacto Econômico</h3>
+                    <ul>
+                        <li><strong>Geração de empregos:</strong> Cria oportunidades na cadeia de reciclagem</li>
+                        <li><strong>Economia municipal:</strong> Reduz custos com aterros sanitários</li>
+                        <li><strong>Valorização de resíduos:</strong> Transforma lixo em recurso valioso</li>
+                    </ul>
+
+                    <h2>O Sistema de Cores da Reciclagem</h2>
+
+                    <div class="color-guide">
+                        <h3>🎨 Guia de Cores para Lixeiras</h3>
+                        <p>Cada cor representa um tipo de material reciclável. Use este código para organizar sua separação:</p>
+                        
+                        <div class="color-items">
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #FFD700;"></div>
+                                <div class="color-info">
+                                    <h4>Amarelo - Metais</h4>
+                                    <p>Latas, arames, pregos, tampas</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #0000FF;"></div>
+                                <div class="color-info">
+                                    <h4>Azul - Papel/Papelão</h4>
+                                    <p>Jornais, revistas, caixas, embalagens</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #FF0000;"></div>
+                                <div class="color-info">
+                                    <h4>Vermelho - Plásticos</h4>
+                                    <p>Garrafas, embalagens, sacolas</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #008000;"></div>
+                                <div class="color-info">
+                                    <h4>Verde - Vidros</h4>
+                                    <p>Garrafas, potes, frascos</p>
+                                </div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #8B4513;"></div>
+                                <div class="color-info">
+                                    <h4>Marrom - Orgânicos</h4>
+                                    <p>Restos de comida, cascas, folhas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Guia Detalhado por Material</h2>
+
+                    <div class="materials-grid">
+                        <!-- Plástico -->
+                        <div class="material-card plastico">
+                            <div class="material-header">
+                                <div class="material-icon">🥤</div>
+                                <h3>Plástico</h3>
+                            </div>
+                            <p><strong>Reciclável:</strong> Garrafas PET, embalagens de produtos de limpeza, potes, sacolas limpas, tampas</p>
+                            
+                            <div class="do-dont">
+                                <div class="do">
+                                    <h4>✅ FAZER</h4>
+                                    <ul>
+                                        <li>Lavar e secar as embalagens</li>
+                                        <li>Retirar rótulos quando possível</li>
+                                        <li>Amassar para ocupar menos espaço</li>
+                                    </ul>
+                                </div>
+                                <div class="dont">
+                                    <h4>❌ NÃO FAZER</h4>
+                                    <ul>
+                                        <li>Plástico sujo ou engordurado</li>
+                                        <li>Embalagens de biscoito (metalizadas)</li>
+                                        <li>Cabos de panela e tomadas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Papel -->
+                        <div class="material-card papel">
+                            <div class="material-header">
+                                <div class="material-icon">📰</div>
+                                <h3>Papel e Papelão</h3>
+                            </div>
+                            <p><strong>Reciclável:</strong> Jornais, revistas, cadernos, caixas de papelão, embalagens longa vida</p>
+                            
+                            <div class="do-dont">
+                                <div class="do">
+                                    <h4>✅ FAZER</h4>
+                                    <ul>
+                                        <li>Separar por tipo (jornal, papelão)</li>
+                                        <li>Desmontar caixas para economizar espaço</li>
+                                        <li>Remover clipes e grampos</li>
+                                    </ul>
+                                </div>
+                                <div class="dont">
+                                    <h4>❌ NÃO FAZER</h4>
+                                    <ul>
+                                        <li>Papel higiênico ou lenços usados</li>
+                                        <li>Papel carbono ou plastificado</li>
+                                        <li>Fotografias e papel sujo</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vidro -->
+                        <div class="material-card vidro">
+                            <div class="material-header">
+                                <div class="material-icon">🍶</div>
+                                <h3>Vidro</h3>
+                            </div>
+                            <p><strong>Reciclável:</strong> Garrafas, potes, frascos de conserva, copos (sem ser cristal)</p>
+                            
+                            <div class="do-dont">
+                                <div class="do">
+                                    <h4>✅ FAZER</h4>
+                                    <ul>
+                                        <li>Lavar e remover rótulos</li>
+                                        <li>Separar por cor (transparente, verde, âmbar)</li>
+                                        <li>Embalar quebrados em papel grosso</li>
+                                    </ul>
+                                </div>
+                                <div class="dont">
+                                    <h4>❌ NÃO FAZER</h4>
+                                    <ul>
+                                        <li>Espelhos e vidros planos</li>
+                                        <li>Louças e cerâmicas</li>
+                                        <li>Lâmpadas e tubos de TV</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Metal -->
+                        <div class="material-card metal">
+                            <div class="material-header">
+                                <div class="material-icon">🥫</div>
+                                <h3>Metal</h3>
+                            </div>
+                            <p><strong>Reciclável:</strong> Latas de alumínio, latas de aço, tampas, ferragens, arames</p>
+                            
+                            <div class="do-dont">
+                                <div class="do">
+                                    <h4>✅ FAZER</h4>
+                                    <ul>
+                                        <li>Amassar latas para economizar espaço</li>
+                                        <li>Lavar para evitar odores</li>
+                                        <li>Separar alumínio do aço com ímã</li>
+                                    </ul>
+                                </div>
+                                <div class="dont">
+                                    <h4>❌ NÃO FAZER</h4>
+                                    <ul>
+                                        <li>Latas de tinta ou veneno</li>
+                                        <li>Aerosóis com conteúdo</li>
+                                        <li>Grampos e clipes (muito pequenos)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Montando sua Estação de Reciclagem Doméstica</h2>
+
+                    <div class="recycling-station">
+                        <h3>🏠 Como Organizar em Casa</h3>
+                        <p>Crie um sistema prático que se adapte ao seu espaço:</p>
+                        
+                        <div class="station-visual">
+                            <div class="bin">
+                                <div class="bin-icon">🗑️</div>
+                                <h4>Lixo Comum</h4>
+                                <p>Rejeitos não recicláveis</p>
+                            </div>
+                            <div class="bin">
+                                <div class="bin-icon">📦</div>
+                                <h4>Papel/Papelão</h4>
+                                <p>Dobrados e limpos</p>
+                            </div>
+                            <div class="bin">
+                                <div class="bin-icon">🥤</div>
+                                <h4>Plásticos</h4>
+                                <p>Lavados e secos</p>
+                            </div>
+                            <div class="bin">
+                                <div class="bin-icon">🍃</div>
+                                <h4>Orgânicos</h4>
+                                <p>Para compostagem</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Checklist de Preparação</h2>
+
+                    <div class="checklist">
+                        <h3>📋 Lista de Verificação para Reciclagem</h3>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check1">
+                            <label for="check1" class="checklist-text">Lavar e secar embalagens plásticas e metálicas</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check2">
+                            <label for="check2" class="checklist-text">Remover tampas e rótulos quando possível</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check3">
+                            <label for="check3" class="checklist-text">Amassar latas e garrafas para economizar espaço</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check4">
+                            <label for="check4" class="checklist-text">Dobrar caixas de papelão</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check5">
+                            <label for="check5" class="checklist-text">Separar vidros por cor (transparente, verde, âmbar)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="check6">
+                            <label for="check6" class="checklist-text">Verificar a coleta seletiva na sua região</label>
+                        </div>
+                    </div>
+
+                    <h2>Símbolos da Reciclagem</h2>
+
+                    <table class="symbols-table">
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Significado</th>
+                                <th>Onde Encontrar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="symbol">♻️</td>
+                                <td>Produto Reciclável</td>
+                                <td>Embalagens plásticas, metálicas, papel</td>
+                            </tr>
+                            <tr>
+                                <td class="symbol">🔄</td>
+                                <td>Produto Feito com Material Reciclado</td>
+                                <td>Papel, embalagens ecológicas</td>
+                            </tr>
+                            <tr>
+                                <td class="symbol">⚡</td>
+                                <td>Descarte em Local Específico</td>
+                                <td>Pilhas, baterias, eletrônicos</td>
+                            </tr>
+                            <tr>
+                                <td class="symbol">🌱</td>
+                                <td>Produto Biodegradável</td>
+                                <td>Embalagens compostáveis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="common-mistakes">
+                        <h3>⚠️ Erros Comuns na Reciclagem Doméstica</h3>
+                        <div class="mistake-item">
+                            <div class="mistake-icon">❌</div>
+                            <div>
+                                <h4>Papel Engordurado no Azul</h4>
+                                <p>Caixas de pizza com gordura contaminam toda a reciclagem de papel. Descarte no lixo comum.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item">
+                            <div class="mistake-icon">❌</div>
+                            <div>
+                                <h4>Vidro no Lixo Comum</h4>
+                                <p>Vidro quebrado no lixo comum pode causar acidentes. Embrulhe em jornal e identifique.</p>
+                            </div>
+                        </div>
+                        <div class="mistake-item">
+                            <div class="mistake-icon">❌</div>
+                            <div>
+                                <h4>Plástico Sujo no Vermelho</h4>
+                                <p>Embalagens com resto de comida atraem pragas e inviabilizam a reciclagem. Lave antes!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>💡 Dica de Especialista</h3>
+                        <p>"Comece separando apenas 2 tipos de materiais (papel e plástico, por exemplo) e vá aumentando gradualmente. O importante é criar o hábito! Em 21 dias, a separação se tornará automática."</p>
+                        <p><em>- Ana Silva, Engenheira Ambiental</em></p>
+                    </div>
+
+                    <h2>O Que Fazer com Itens Especiais?</h2>
+
+                    <h3>🔋 Pilhas e Baterias</h3>
+                    <p>Nunca descarte no lixo comum! Leve a postos de coleta em supermercados ou lojas de eletrônicos.</p>
+
+                    <h3>💡 Lâmpadas Fluorescentes</h3>
+                    <p>Contêm mercúrio tóxico. Descarte em lojas de material de construção ou pontos de coleta específicos.</p>
+
+                    <h3>📱 Eletrônicos</h3>
+                    <p>Fabricantes e lojas especializadas têm programas de coleta. Nunca jogue no lixo comum.</p>
+
+                    <h3>💊 Medicamentos Vencidos</h3>
+                    <p>Farmácias e postos de saúde aceitam para descarte adequado.</p>
+
+                    <h2>Benefícios da Reciclagem Doméstica</h2>
+
+                    <ul>
+                        <li><strong>Redução do lixo:</strong> Até 60% do que vai para o lixo pode ser reciclado</li>
+                        <li><strong>Economia familiar:</strong> Menor uso de sacos de lixo e possível redução de taxa</li>
+                        <li><strong>Educação ambiental:</strong> Ensina crianças sobre sustentabilidade</li>
+                        <li><strong>Consciência coletiva:</strong> Inspira vizinhos e amigos a reciclar</li>
+                    </ul>
+
+                    <h2>Conclusão: Pequenas Ações, Grandes Impactos</h2>
+
+                    <p>A reciclagem doméstica é muito mais do que separar lixo—é uma mudança de mentalidade. Cada embalagem corretamente separada representa recursos naturais preservados, energia economizada e menos poluição no nosso planeta.</p>
+
+                    <p>Comece hoje mesmo. Não espere perfeição—o importante é começar. Mesmo que inicialmente você cometa alguns erros, estará fazendo muito mais do que a maioria da população. Aos poucos, a prática se tornará um hábito natural em sua rotina.</p>
+
+                    <p>Lembre-se: não existem atos insignificantes quando se trata de preservar o meio ambiente. Sua contribuição, por menor que pareça, faz toda a diferença.</p>
+
+                    <div class="article-tags">
+                        <a href="#" class="article-tag">#ReciclagemDoméstica</a>
+                        <a href="#" class="article-tag">#SeparaçãoDeLixo</a>
+                        <a href="#" class="article-tag">#ColetaSeletiva</a>
+                        <a href="#" class="article-tag">#Sustentabilidade</a>
+                        <a href="#" class="article-tag">#LixoZero</a>
+                        <a href="#" class="article-tag">#MeioAmbiente</a>
+                    </div>
+
+                    <div class="article-actions">
+                        <a href="artigos.html" class="back-btn">← Voltar para Artigos</a>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn">📤 Compartilhar</a>
+                            <a href="#" class="share-btn">💾 Salvar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: luizfernando@sustentamais.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Checklist interativo
+        document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const item = this.closest('.checklist-item');
+                if (this.checked) {
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

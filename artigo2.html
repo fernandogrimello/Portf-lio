@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que é Sustentabilidade? Guia Completo para Iniciantes | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Conteúdo do Artigo */
+        .article-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1919; /* altero aqui*/
+            font-size: 0.95rem;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .article-hero-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .article-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border: 4px solid var(--accent-color); /*posso alterar aqui*/
+            border-radius: 8px;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+        }
+
+        .article-body h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .article-body h3 {
+            color: var(--secondary-color);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .definition-card {
+            background: white;
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .definition-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .definition-card p {
+            font-style: italic;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            /*border-top: 4px solid var(--accent-color); se precisar altero aqui*/
+            transition: transform 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        .action-steps {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: var(--accent-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .article-tag {
+            background: #f0f8ff;
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .article-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            background: var(--light-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .article-hero-image {
+                height: 300px;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-actions {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .article-content {
+                padding: 1.5rem;
+            }
+
+            .article-hero-image {
+                height: 250px;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-container {
+                padding: 0 15px;
+            }
+
+            .article-content {
+                padding: 1rem;
+            }
+
+            .article-title {
+                font-size: 1.6rem;
+            }
+
+            .article-body {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Artigo -->
+    <div class="article-container">
+        <article>
+            <header class="article-header">
+                <span class="article-category">Guia Iniciante</span>
+                <h1 class="article-title">O que é Sustentabilidade? Guia Completo para Iniciantes</h1>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">MS</div>
+                        <span>Por Maria Silva</span>
+                    </div>
+                    <span>📅 15 de Maio, 2025</span>
+                    <span>⏱️ 10 min de leitura</span>
+                </div>
+            </header>
+
+            <div class="article-hero-image">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Mãos segurando planta representando sustentabilidade">
+            </div>
+
+            <div class="article-content">
+                <div class="article-intro">
+                    <strong>Descubra o verdadeiro significado da sustentabilidade, seus princípios fundamentais e como você pode fazer parte dessa transformação essencial para o futuro do nosso planeta.</strong>
+                </div>
+
+                <div class="article-body">
+                    <p>Nos últimos anos, a palavra "sustentabilidade" tornou-se cada vez mais presente em nosso vocabulário. Mas o que realmente significa ser sustentável? Por que esse conceito é tão importante para o nosso futuro? Neste guia completo, vamos desmistificar a sustentabilidade e mostrar como ela está diretamente ligada à qualidade de vida das gerações presentes e futuras.</p>
+
+                    <div class="definition-card">
+                        <h3>🎯 Definição Oficial</h3>
+                        <p>"Sustentabilidade é suprir as necessidades do presente sem comprometer a capacidade das gerações futuras de suprir as suas próprias necessidades."</p>
+                        <small>- Relatório Brundtland, ONU (1987)</small>
+                    </div>
+
+                    <h2>Entendendo a Sustentabilidade na Prática</h2>
+                    
+                    <p>A sustentabilidade vai muito além de simplesmente "ser verde" ou "ecológico". É um conceito holístico que envolve encontrar um equilíbrio entre o desenvolvimento humano e a preservação dos recursos naturais. Imagine um banco onde você só pode gastar os juros, nunca o capital principal. É assim que devemos tratar os recursos do nosso planeta.</p>
+
+                    <div class="highlight-box">
+                        <h3>💡 Por que a Sustentabilidade Importa?</h3>
+                        <p>Atualmente, a humanidade consome recursos equivalentes a 1,7 planetas Terra. Isso significa que estamos usando mais recursos do que o planeta pode regenerar anualmente, criando um déficit ambiental que afeta diretamente nossa qualidade de vida e a das futuras gerações.</p>
+                    </div>
+
+                    <h2>Os Três Pilares da Sustentabilidade</h2>
+
+                    <p>A sustentabilidade se apoia em três pilares fundamentais que devem estar em equilíbrio:</p>
+
+                    <div class="pillars-grid">
+                        <div class="pillar-card">
+                            <div class="pillar-icon">🌿</div>
+                            <h4>Ambiental</h4>
+                            <p>Preservação dos recursos naturais, biodiversidade e qualidade ambiental para as futuras gerações.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon">👥</div>
+                            <h4>Social</h4>
+                            <p>Justiça social, qualidade de vida, direitos humanos e bem-estar das comunidades.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-icon">💼</div>
+                            <h4>Econômico</h4>
+                            <p>Desenvolvimento econômico que seja viável a longo prazo e distribua riquezas de forma justa.</p>
+                        </div>
+                    </div>
+
+                    <h2>Sustentabilidade vs. Desenvolvimento Sustentável</h2>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Sustentabilidade</th>
+                                <th>Desenvolvimento Sustentável</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Estado ideal a ser alcançado</td>
+                                <td>Processo para chegar à sustentabilidade</td>
+                            </tr>
+                            <tr>
+                                <td>Foco no equilíbrio</td>
+                                <td>Foco no progresso equilibrado</td>
+                            </tr>
+                            <tr>
+                                <td>Condição permanente</td>
+                                <td>Jornada contínua</td>
+                            </tr>
+                            <tr>
+                                <td>Meta final</td>
+                                <td>Caminho para a meta</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Princípios Fundamentais da Sustentabilidade</h2>
+
+                    <h3>1. Pensamento Sistêmico</h3>
+                    <p>Compreender que tudo está interconectado. Nossas ações têm consequências que se espalham por todo o sistema. Por exemplo, o que compramos no supermercado afeta agricultores, indústrias, transportadores e o meio ambiente.</p>
+
+                    <h3>2. Longo Prazo</h3>
+                    <p>Considerar o impacto de nossas decisões não apenas no presente, mas também no futuro. Isso significa planejar pensando nas próximas gerações.</p>
+
+                    <h3>3. Equidade Intergeracional</h3>
+                    <p>Garantir que as gerações futuras tenham as mesmas oportunidades e recursos que temos hoje. É como herdar uma casa: devemos mantê-la em bom estado para quem vier depois.</p>
+
+                    <h3>4. Precaução</h3>
+                    <p>Quando houver risco de dano grave ou irreversível, a falta de certeza científica não deve ser usada como razão para adiar medidas que previnam a degradação ambiental.</p>
+
+                    <h2>Áreas de Atuação da Sustentabilidade</h2>
+
+                    <h3>🌱 Sustentabilidade Ambiental</h3>
+                    <ul>
+                        <li><strong>Conservação de recursos:</strong> Uso racional de água, energia e matéria-prima</li>
+                        <li><strong>Biodiversidade:</strong> Proteção de espécies e ecossistemas</li>
+                        <li><strong>Qualidade do ar e água:</strong> Controle de poluição e emissões</li>
+                        <li><strong>Mudanças climáticas:</strong> Redução de gases de efeito estufa</li>
+                    </ul>
+
+                    <h3>🏘️ Sustentabilidade Social</h3>
+                    <ul>
+                        <li><strong>Educação de qualidade:</strong> Para todos, em todas as idades</li>
+                        <li><strong>Saúde e bem-estar:</strong> Acesso universal à saúde</li>
+                        <li><strong>Igualdade:</strong> De gênero, raça e oportunidades</li>
+                        <li><strong>Comunidades sustentáveis:</strong> Espaços urbanos planejados</li>
+                    </ul>
+
+                    <h3>💵 Sustentabilidade Econômica</h3>
+                    <ul>
+                        <li><strong>Economia circular:</strong> Reduzir, reutilizar, reciclar</li>
+                        <li><strong>Emprego digno:</strong> Trabalho decente e crescimento econômico</li>
+                        <li><strong>Inovação sustentável:</strong> Tecnologias limpas e eficientes</li>
+                        <li><strong>Consumo responsável:</strong> Escolhas conscientes de compra</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <h3>📊 Os Objetivos de Desenvolvimento Sustentável (ODS)</h3>
+                        <p>Em 2015, a ONU estabeleceu 17 Objetivos de Desenvolvimento Sustentável para serem alcançados até 2030. Estes objetivos representam um plano de ação global para erradicar a pobreza, proteger o planeta e garantir paz e prosperidade para todos.</p>
+                    </div>
+
+                    <h2>Mitos e Verdades sobre Sustentabilidade</h2>
+
+                    <h3>❌ MITO: "Sustentabilidade é cara"</h3>
+                    <p><strong>✅ VERDADE:</strong> A médio e longo prazo, práticas sustentáveis geram economia. Lâmpadas LED, por exemplo, consomem até 80% menos energia e duram muito mais.</p>
+
+                    <h3>❌ MITO: "É só sobre meio ambiente"</h3>
+                    <p><strong>✅ VERDADE:</strong> A sustentabilidade engloba também aspectos sociais e econômicos. Uma empresa pode ser ambientalmente correta, mas se explorar seus funcionários, não é sustentável.</p>
+
+                    <h3>❌ MITO: "Uma pessoa não faz diferença"</h3>
+                    <p><strong>✅ VERDADE:</strong> Pequenas ações multiplicadas por milhões de pessoas transformam o mundo. Suas escolhas diárias têm poder.</p>
+
+                    <h2>Como Praticar a Sustentabilidade no Dia a Dia</h2>
+
+                    <div class="action-steps">
+                        <h3>🚀 Primeiros Passos para uma Vida Mais Sustentável</h3>
+                        
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4>Reduza seu Consumo</h4>
+                                <p>Pense antes de comprar: "Eu realmente preciso disso?" Evite compras por impulso e priorize a qualidade sobre a quantidade.</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4>Economize Energia</h4>
+                                <p>Troque lâmpadas por LED, desligue aparelhos da tomada e aproveite a luz natural sempre que possível.</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4>Reduza o Desperdício de Água</h4>
+                                <p>Banhos mais curtos, torneiras fechadas durante a escovação e conserto de vazamentos fazem grande diferença.</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h4>Separe o Lixo</h4>
+                                <p>Aprenda a separar corretamente resíduos recicláveis e orgânicos. Conheça as regras da sua cidade.</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div>
+                                <h4>Mobilidade Sustentável</h4>
+                                <p>Use transporte público, caminhe ou ande de bicicleta quando possível. Se precisar de carro, considere a carona solidária.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>O Futuro é Sustentável</h2>
+
+                    <p>A sustentabilidade não é uma tendência passageira—é uma necessidade urgente e uma oportunidade única de repensar nossa relação com o planeta e uns com os outros. Cada vez mais empresas, governos e indivíduos estão percebendo que o desenvolvimento verdadeiro só é possível quando consideramos o bem-estar ambiental, social e econômico de forma integrada.</p>
+
+                    <p>Comece hoje mesmo sua jornada sustentável. Lembre-se: não precisamos de um punhado de pessoas fazendo sustentabilidade perfeitamente, precisamos de milhões fazendo imperfeitamente. Cada pequena ação conta, cada escolha consciente importa.</p>
+
+                    <p>Juntos, podemos construir um futuro onde o progresso e a preservação caminhem de mãos dadas, garantindo um planeta saudável e próspero para as gerações que estão por vir.</p>
+
+                    <div class="article-tags">
+                        <a href="https://www.gbcbrasil.org.br/como-as-construcoes-sustentaveis-contribuem-para-os-objetivos-de-desenvolvimento-sustentavel-da-onu/?gad_source=1&gad_campaignid=22475273498&gbraid=0AAAAADn-X9mu7DI8fUKbZu0LJ2cI15RpF&gclid=Cj0KCQjwjL3HBhCgARIsAPUg7a7swHPTLwB78NubQp12njBeaGfQAjzVIncne1butsyOcd4yFIi99xQaAh8UEALw_wcB" class="article-tag">#Sustentabilidade</a>
+                        <a href="https://blog.klabin.com.br/-/entenda-a-sustentabilidade" class="article-tag">#GuiaIniciante</a>
+                        <a href="https://bancodealimentos.org.br/por-que-reciclar-entenda-melhor-a-importancia-da-reciclagem-e-seus-beneficios/?utm_source=googlegrants&utm_medium=grants&utm_campaign=blog080223&gad_source=1&gad_campaignid=22751659121&gbraid=0AAAAADJbJ5WentldaQM874wyLQWzckdJo&gclid=Cj0KCQjwjL3HBhCgARIsAPUg7a5EVtOtz99IGpeqcPArdWdatOGrvah3ZczDLF2z3yzvZZrmtw3XPbsaAotOEALw_wcB" class="article-tag">#MeioAmbiente</a>
+                        <a href="https://fundacaofhc.org.br/tema/desenvolvimento-e-sustentabilidade/?gad_source=1&gad_campaignid=16818054878&gbraid=0AAAAADRrlqdewmx8h1TzS7kOqHR2Zg0SI&gclid=Cj0KCQjwjL3HBhCgARIsAPUg7a5iRys85Z5X2S6wonfjE7wl3RSZVtFgRUXmzx1pjxVIfdDDHTDO61UaAsyCEALw_wcB" class="article-tag">#DesenvolvimentoSustentável</a>
+                        <a href="https://brasil.un.org/pt-br/sdgs" class="article-tag">#ODS</a>
+                        <a href="https://www2.camara.leg.br/a-camara/estruturaadm/gestao-na-camara-dos-deputados/responsabilidade-social-e-ambiental/ecocamara/consumo-consciente" class="article-tag">#ConsumoConsciente</a>
+                    </div>
+
+                    <div class="article-actions">
+                        <a href="artigos.html" class="back-btn">← Voltar para Artigos</a>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn">📤 Compartilhar</a>
+                            <a href="#" class="share-btn">💾 Salvar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: contato@sustentamais.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

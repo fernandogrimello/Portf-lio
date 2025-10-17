@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artigos | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #b8860b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Conteúdo da Página */
+        .articles-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .page-section {
+            margin-bottom: 3rem;
+        }
+
+        .page-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Artigo em Destaque */
+        .article-featured {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .article-featured h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .article-featured p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Grid de Artigos */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .article-full {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .article-full:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-full-image {
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .article-full-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .article-full:hover .article-full-image img {
+            transform: scale(1.1);
+        }
+
+        .article-full-content {
+            padding: 2rem;
+        }
+
+        .article-full-content .article-category {
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .article-full-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .article-excerpt {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .article-tag {
+            background: #f0f8ff;
+            color: var(--secondary-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .article-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .read-more {
+            color: var(--secondary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: var(--primary-color);
+        }
+
+        /* Filtros e Categorias */
+        .articles-filters {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-tag {
+            background: white;
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Paginação */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--light-color);
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .pagination a:hover, .pagination a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .pagination .prev, .pagination .next {
+            padding: 0 1rem;
+            width: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            margin-top: 2rem;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Navegação entre páginas */
+        .page-navigation {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .page-navigation a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .page-navigation a:hover {
+            background: var(--primary-color);
+        }
+
+        .current-page {
+            background: var(--primary-color) !important;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .page-hero {
+                padding: 3rem 1rem;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .articles-content {
+                padding: 2rem;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-featured {
+                padding: 2rem;
+            }
+
+            .article-featured h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            .articles-filters {
+                padding: 1.5rem;
+            }
+
+            .filter-tags {
+                justify-content: center;
+            }
+
+            .article-full-content {
+                padding: 1.5rem;
+            }
+
+            .back-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .articles-content {
+                padding: 1.5rem;
+            }
+
+            .article-featured {
+                padding: 1.5rem;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .pagination {
+                gap: 0.5rem;
+            }
+
+            .pagination a {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .articles-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html" style="color: var(--accent-color);">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Artigos sobre Sustentabilidade</h1>
+            <p>Conteúdo aprofundado para transformar seu estilo de vida e negócios</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <div class="container">
+        <div class="articles-content">
+            <!-- Filtros -->
+            <div class="articles-filters">
+                <div class="filter-section">
+                    <h3>📂 Categorias</h3>
+                    <div class="filter-tags">
+                        <span class="filter-tag active">Todos</span>
+                        <span class="filter-tag">Meio Ambiente</span>
+                        <span class="filter-tag">Energia Renovável</span>
+                        <span class="filter-tag">Reciclagem</span>
+                        <span class="filter-tag">Alimentação</span>
+                        <span class="filter-tag">Moda Sustentável</span>
+                        <span class="filter-tag">Economia Circular</span>
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h3>🏷️ Tags Populares</h3>
+                    <div class="filter-tags">
+                        <span class="filter-tag">Reciclagem</span>
+                        <span class="filter-tag">Energia Solar</span>
+                        <span class="filter-tag">Compostagem</span>
+                        <span class="filter-tag">Agricultura</span>
+                        <span class="filter-tag">Consumo</span>
+                        <span class="filter-tag">Transporte</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artigo em Destaque -->
+            <div class="article-featured">
+                <span class="article-category">Destaque</span>
+                <h3>Economia Circular: O Futuro do Consumo Consciente</h3>
+                <p>Descubra como o modelo de economia circular está revolucionando a forma como produzimos, consumimos e descartamos produtos, criando um ciclo virtuoso de sustentabilidade que beneficia o planeta e a economia.</p>
+                <a href="artigo1.html" class="btn" style="background: white; color: var(--primary-color);">Ler Artigo Completo</a>
+            </div>
+
+            <!-- Grid de Artigos -->
+            <div class="articles-grid">
+                <!-- Artigo 1 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mãos segurando planta">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Meio Ambiente</span>
+                        <h3>O que é Sustentabilidade? Guia Completo para Iniciantes</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">MS</div>
+                                <span>Maria Silva</span>
+                            </div>
+                            <span>15 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">Sustentabilidade é suprir as necessidades do presente sem comprometer a capacidade das gerações futuras de suprir as suas próprias necessidades. Este conceito vai além da proteção ambiental...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Sustentabilidade</span>
+                            <span class="article-tag">Meio Ambiente</span>
+                            <span class="article-tag">Futuro</span>
+                        </div>
+                        <a href="artigo2.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+
+                <!-- Artigo 2 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1536939459926-301728717817?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Energia renovável">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Energia Renovável</span>
+                        <h3>Os Três Pilares da Sustentabilidade: Ambiental, Social e Econômico</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">JS</div>
+                                <span>João Santos</span>
+                            </div>
+                            <span>10 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">Ambiental, Social e Econômico - conheça os três pilares que sustentam o conceito de desenvolvimento sustentável e como eles se interconectam para criar um futuro equilibrado...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Pilares</span>
+                            <span class="article-tag">Desenvolvimento</span>
+                            <span class="article-tag">Equilíbrio</span>
+                        </div>
+                        <a href="artigo3.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+
+                <!-- Artigo 3 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Painéis solares">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Energia</span>
+                        <h3>Energia Solar no Brasil: Potencial e Oportunidades de Investimento</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">AC</div>
+                                <span>Ana Costa</span>
+                            </div>
+                            <span>8 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">O Brasil possui um dos maiores potenciais de energia solar do mundo. Descubra como esta fonte renovável pode transformar nossa matriz energética e gerar oportunidades de negócio...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Energia Solar</span>
+                            <span class="article-tag">Renovável</span>
+                            <span class="article-tag">Brasil</span>
+                        </div>
+                        <a href="artigo4.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+
+                <!-- Artigo 4 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Reciclagem doméstica">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Reciclagem</span>
+                        <h3>Guia Completo da Reciclagem Doméstica: Como Separar Corretamente</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">PO</div>
+                                <span>Pedro Oliveira</span>
+                            </div>
+                            <span>5 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">Aprenda a separar corretamente seus resíduos, identificar os tipos de plástico e destinar cada material para a reciclagem adequada. Um guia passo a passo para iniciantes...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Reciclagem</span>
+                            <span class="article-tag">Lixo Zero</span>
+                            <span class="article-tag">Como Fazer</span>
+                        </div>
+                        <a href="artigo5.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+
+                <!-- Artigo 5 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Agricultura sustentável">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Alimentação</span>
+                        <h3>Agricultura Sustentável: Alimentando o Mundo sem Esgotar o Planeta</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">CR</div>
+                                <span>Carla Rodrigues</span>
+                            </div>
+                            <span>3 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">Como produzir alimentos para uma população crescente sem destruir os ecossistemas? Conheça as práticas de agricultura sustentável que estão revolucionando o setor...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Agricultura</span>
+                            <span class="article-tag">Alimentação</span>
+                            <span class="article-tag">Orgânico</span>
+                        </div>
+                        <a href="artigo6.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+
+                <!-- Artigo 6 -->
+                <article class="article-full">
+                    <div class="article-full-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Moda sustentável">
+                    </div>
+                    <div class="article-full-content">
+                        <span class="article-category">Moda</span>
+                        <h3>Fast Fashion vs. Moda Sustentável: O Verdadeiro Custo das Nossas Roupas</h3>
+                        <div class="article-meta">
+                            <div class="article-author">
+                                <div class="author-avatar">FL</div>
+                                <span>Fernanda Lima</span>
+                            </div>
+                            <span>1 Maio, 2025</span>
+                        </div>
+                        <p class="article-excerpt">Descubra o impacto ambiental e social da indústria da moda rápida e conheça alternativas sustentáveis que estão mudando o modo como nos vestimos...</p>
+                        <div class="article-tags">
+                            <span class="article-tag">Moda</span>
+                            <span class="article-tag">Consumo</span>
+                            <span class="article-tag">Fast Fashion</span>
+                        </div>
+                        <a href="artigo7.html" class="read-more">Ler Artigo Completo →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Paginação -->
+            <div class="pagination">
+                <a href="#" class="prev">← Anterior</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#" class="next">Próxima →</a>
+            </div>
+
+            <!-- Botão Voltar -->
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="index.html" class="back-btn">← Voltar para a Página Inicial</a>
+            </div>
+        </div>
+
+        <!-- Navegação entre páginas -->
+        <div class="page-navigation">
+            <a href="index.html">1</a>
+            <a href="sobre.html">2</a>
+            <a href="artigos.html" class="current-page">3</a>
+            <a href="dicas.html">4</a>
+            <a href="contato.html">5</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: luizfernando@sustentamais.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energia Solar no Brasil: Potencial e Oportunidades de Investimento | Sustentabilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #4682B4;
+            --accent-color: #DAA520;
+            --light-color: #F5F5F5;
+            --dark-color: #2F4F4F;
+            --text-color: #333333;
+            --text-light: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Conteúdo do Artigo */
+        .article-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .article-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .article-title {
+            font-size: 2.5rem;
+            color: var(--text-light); /*altero aqui*/
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            color: #2c2929;
+            font-size: 0.95rem;
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .article-hero-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .article-hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .article-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-intro {
+            font-size: 1.2rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border: 4px solid var(--accent-color); /*Altero aqui*/
+            border-radius: 8px;
+        }
+
+        .article-body {
+            font-size: 1.1rem;
+        }
+
+        .article-body h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .article-body h3 {
+            color: var(--secondary-color);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .article-body li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Elementos Específicos do Artigo */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            /*border-top: 4px solid var(--accent-color);*/
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #4e4d4d;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        .investment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .investment-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            /*border-left: 4px solid var(--accent-color);*/
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .investment-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .roi-calculator {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .input-group input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .calculator-result {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .regional-map {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.3rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .article-tag {
+            background: #f0f8ff;
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .article-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .article-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-color);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            background: var(--light-color);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--text-light);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-widget h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-widget p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.8rem 0.5rem;
+            }
+            
+            .article-title {
+                font-size: 2rem;
+            }
+            
+            .article-content {
+                padding: 2rem;
+            }
+
+            .article-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .article-hero-image {
+                height: 300px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .investment-options {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .article-actions {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .article-content {
+                padding: 1.5rem;
+            }
+
+            .article-hero-image {
+                height: 250px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-container {
+                padding: 0 15px;
+            }
+
+            .article-content {
+                padding: 1rem;
+            }
+
+            .article-title {
+                font-size: 1.6rem;
+            }
+
+            .article-body {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>🌍</i>
+                    <span>Sustenta+</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Artigo -->
+    <div class="article-container">
+        <article>
+            <header class="article-header">
+                <span class="article-category">Energia Renovável</span>
+                <h1 class="article-title">Energia Solar no Brasil: Potencial e Oportunidades de Investimento</h1>
+                <div class="article-meta">
+                    <div class="article-author">
+                        <div class="author-avatar">AC</div>
+                        <span>Por Ana Costa</span>
+                    </div>
+                    <span>📅 8 de Maio, 2023</span>
+                    <span>⏱️ 15 min de leitura</span>
+                </div>
+            </header>
+
+            <div class="article-hero-image">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Painéis solares no Brasil">
+            </div>
+
+            <div class="article-content">
+                <div class="article-intro">
+                    <strong>Descubra por que o Brasil é considerado uma potência mundial em energia solar e como investir nesse mercado em expansão que combina retorno financeiro com impacto ambiental positivo.</strong>
+                </div>
+
+                <div class="article-body">
+                    <p>O Brasil, com sua extensão territorial privilegiada e alta incidência solar durante todo o ano, possui um dos maiores potenciais para geração de energia solar do mundo. Nos últimos anos, o país tem experimentado um crescimento exponencial nesse setor, atraindo investidores nacionais e internacionais em busca de oportunidades sustentáveis e rentáveis.</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">+300%</div>
+                            <div class="stat-label">Crescimento anual na geração distribuída</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">25 GW</div>
+                            <div class="stat-label">Capacidade instalada atual</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">R$ 100bi</div>
+                            <div class="stat-label">Investimentos até 2030</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">5.4 kWh/m²</div>
+                            <div class="stat-label">Irradiação média diária</div>
+                        </div>
+                    </div>
+
+                    <h2>O Potencial Solar Brasileiro</h2>
+
+                    <h3>🌞 Dados de Irradiação Solar</h3>
+                    <p>O Brasil recebe incidência solar entre 4.500 e 6.300 Wh/m² por dia, dependendo da região. Para efeito de comparação, a Alemanha—líder europeia em energia solar—recebe apenas 1.200 Wh/m² diários em média. Isso significa que mesmo as regiões brasileiras com menor irradiação têm potencial superior aos melhores locais da Europa.</p>
+
+                    <div class="regional-map">
+                        <h3>🗺️ Mapa de Potencial Solar por Região</h3>
+                        <div class="map-placeholder">
+                            📍 Mapa Interativo do Potencial Solar Brasileiro
+                        </div>
+                        <p><strong>Nordeste:</strong> Maior potencial (até 6.3 kWh/m²/dia)<br>
+                        <strong>Norte/Centro-Oeste:</strong> Alto potencial (5.0-5.8 kWh/m²/dia)<br>
+                        <strong>Sudeste/Sul:</strong> Bom potencial (4.5-5.2 kWh/m²/dia)</p>
+                    </div>
+
+                    <h2>Evolução do Mercado Solar no Brasil</h2>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2012</div>
+                            <h4>Resolução Normativa 482</h4>
+                            <p>ANEEL estabelece as regras para geração distribuída, permitindo que consumidores gerem sua própria energia.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2015</div>
+                            <h4>Crise Hídrica</h4>
+                            <p>Escassez de chuvas evidencia vulnerabilidade do sistema hidrelétrico e impulsiona busca por alternativas.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2018</div>
+                            <h4>Leilões de Energia</h4>
+                            <p>Primeiros leilões específicos para energia solar registram preços recordes de competitividade.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2022</div>
+                            <h4>Marco Legal da GD</h4>
+                            <p>Novo marco regulatório traz segurança jurídica para investimentos em geração distribuída.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2023+</div>
+                            <h4>Expansão Acelerada</h4>
+                            <p>Projeção de atingir 40 GW de capacidade instalada até 2025, com crescimento acima de 30% ao ano.</p>
+                        </div>
+                    </div>
+
+                    <h2>Modalidades de Investimento</h2>
+
+                    <div class="investment-options">
+                        <div class="investment-card">
+                            <h4>🏠 Geração Distribuída</h4>
+                            <p><strong>Investimento:</strong> R$ 15.000 - R$ 50.000<br>
+                            <strong>Retorno:</strong> 4-7 anos<br>
+                            <strong>Vantagens:</strong> Redução na conta de energia, independência energética<br>
+                            <strong>Público:</strong> Residências, comércios, indústrias</p>
+                        </div>
+                        <div class="investment-card">
+                            <h4>🏭 Geração Centralizada</h4>
+                            <p><strong>Investimento:</strong> R$ 50 milhões+<br>
+                            <strong>Retorno:</strong> 8-12 anos<br>
+                            <strong>Vantagens:</strong> Venda de energia no mercado livre, escala<br>
+                            <strong>Público:</strong> Grandes investidores, utilities</p>
+                        </div>
+                        <div class="investment-card">
+                            <h4>👥 Geração Compartilhada</h4>
+                            <p><strong>Investimento:</strong> R$ 5.000 - R$ 20.000<br>
+                            <strong>Retorno:</strong> 5-8 anos<br>
+                            <strong>Vantagens:</strong> Acessível, sem necessidade de espaço físico<br>
+                            <strong>Público:</strong> Cooperativas, condomínios, pequenos investidores</p>
+                        </div>
+                    </div>
+
+                    <h2>Retorno Financeiro e Economia</h2>
+
+                    <div class="roi-calculator">
+                        <h3>🧮 Simulador de Retorno sobre Investimento</h3>
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="consumo">Consumo Mensal (kWh)</label>
+                                <input type="number" id="consumo" value="500" min="100" max="10000">
+                            </div>
+                            <div class="input-group">
+                                <label for="tarifa">Tarifa de Energia (R$/kWh)</label>
+                                <input type="number" id="tarifa" value="0.75" min="0.5" max="1.5" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label for="investimento">Investimento (R$)</label>
+                                <input type="number" id="investimento" value="30000" min="10000" max="500000">
+                            </div>
+                        </div>
+                        <div class="calculator-result">
+                            <div>Economia Anual Estimada</div>
+                            <div class="result-value">R$ 4.500</div>
+                            <div>Payback: <strong>6.7 anos</strong> | ROI: <strong>15% ao ano</strong></div>
+                        </div>
+                    </div>
+
+                    <h2>Comparativo com Outras Fontes de Energia</h2>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Fonte</th>
+                                <th>Custo (R$/MWh)</th>
+                                <th>Tempo de Construção</th>
+                                <th>Impacto Ambiental</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Solar Fotovoltaica</td>
+                                <td>150-300</td>
+                                <td>3-12 meses</td>
+                                <td>Baixo</td>
+                            </tr>
+                            <tr>
+                                <td>Hidrelétrica</td>
+                                <td>200-400</td>
+                                <td>5-10 anos</td>
+                                <td>Alto</td>
+                            </tr>
+                            <tr>
+                                <td>Eólica</td>
+                                <td>180-320</td>
+                                <td>1-2 anos</td>
+                                <td>Médio</td>
+                            </tr>
+                            <tr>
+                                <td>Gás Natural</td>
+                                <td>250-450</td>
+                                <td>2-3 anos</td>
+                                <td>Alto</td>
+                            </tr>
+                            <tr>
+                                <td>Nuclear</td>
+                                <td>300-500</td>
+                                <td>8-15 anos</td>
+                                <td>Médio</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Benefícios Além do Financeiro</h2>
+
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🌱</div>
+                            <h4>Sustentabilidade</h4>
+                            <p>Redução de emissões de CO² em até 35 toneladas por ano para cada 100 kWp instalados</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">💼</div>
+                            <h4>Geração de Empregos</h4>
+                            <p>25-30 empregos diretos para cada MW instalado, da fabricação à operação</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <h4>Segurança Energética</h4>
+                            <p>Diversificação da matriz elétrica e redução da dependência hídrica</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏘️</div>
+                            <h4>Inclusão Energética</h4>
+                            <p>Levar energia a comunidades remotas não atendidas pela rede convencional</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>📈 Tendências do Mercado</h3>
+                        <p><strong>Armazenamento:</strong> Baterias se tornando mais acessíveis<br>
+                        <strong>Fintechs Verdes:</strong> Financiamento coletivo para projetos solares<br>
+                        <strong>IoT:</strong> Monitoramento inteligente e preditivo<br>
+                        <strong>Agrovoltaica:</strong> Integração com atividades agrícolas<br>
+                        <strong>Hidrogênio Verde:</strong> Produção a partir de energia solar excedente</p>
+                    </div>
+
+                    <h2>Incentivos e Políticas de Apoio</h2>
+
+                    <h3>🏛️ Marco Regulatório Favorável</h3>
+                    <ul>
+                        <li><strong>Isenção de PIS/COFINS:</strong> Para equipamentos de energia solar</li>
+                        <li><strong>Financiamento:</strong> Linhas específicas no BNDES, Caixa e bancos privados</li>
+                        <li><strong>ICMS:</strong> Isenção em 26 estados para micro e minigeração</li>
+                        <li><strong>Leilões:</strong> Contratação de energia solar em leilões governamentais</li>
+                    </ul>
+
+                    <h2>Riscos e Desafios</h2>
+
+                    <h3>⚠️ Pontos de Atenção para Investidores</h3>
+                    <ul>
+                        <li><strong>Variabilidade climática:</strong> Períodos prolongados de chuva podem reduzir geração</li>
+                        <li><strong>Custos iniciais:</strong> Investimento inicial ainda representa barreira</li>
+                        <li><strong>Regulatório:</strong> Mudanças nas regras do setor elétrico</li>
+                        <li><strong>Concorrência:</strong> Aumento da competição com queda de preços</li>
+                        <li><strong>Logística:</strong> Desafios de distribuição em regiões remotas</li>
+                    </ul>
+
+                    <h2>Como Começar a Investir</h2>
+
+                    <h3>🚀 Passos Práticos</h3>
+                    <ol>
+                        <li><strong>Análise de Consumo:</strong> Verifique suas contas de energia dos últimos 12 meses</li>
+                        <li><strong>Estudo de Viabilidade:</strong> Consulte empresas especializadas para projeto</li>
+                        <li><strong>Captação de Recursos:</strong> Explore linhas de financiamento disponíveis</li>
+                        <li><strong>Escolha do Fornecedor:</strong> Pesquise empresas com experiência e referências</li>
+                        <li><strong>Instalação e Homologação:</strong> Siga todos os trâmites junto à distribuidora</li>
+                        <li><strong>Monitoramento:</strong> Acompanhe o desempenho do sistema regularmente</li>
+                    </ol>
+
+                    <h2>O Futuro da Energia Solar no Brasil</h2>
+
+                    <p>As projeções para o setor são extremamente positivas. Espera-se que até 2030 o Brasil ocupe a posição entre os 5 maiores mercados de energia solar do mundo, com investimentos superiores a R$ 100 bilhões e capacidade instalada ultrapassando 50 GW.</p>
+
+                    <p>A combinação de tecnologia em constante evolução, redução de custos, marco regulatório favorável e crescente conscientização ambiental cria um cenário único para investidores que buscam aliar retorno financeiro com impacto positivo no planeta.</p>
+
+                    <div class="highlight-box">
+                        <h3>🎯 Conclusão: O Momento é Agora</h3>
+                        <p>O Brasil vive um momento histórico para investimentos em energia solar. Com um dos melhores potenciais do mundo, incentivos governamentais e tecnologia cada vez mais acessível, o setor oferece oportunidades únicas para todos os perfis de investidor—do residencial ao corporativo, do pequeno ao grande empreendedor.</p>
+                        <p><strong>A transição energética já começou, e a energia solar está na vanguarda dessa transformação.</strong></p>
+                    </div>
+
+                    <div class="article-tags">
+                        <a href="#" class="article-tag">#EnergiaSolar</a>
+                        <a href="#" class="article-tag">#InvestimentoVerde</a>
+                        <a href="#" class="article-tag">#EnergiaRenovável</a>
+                        <a href="#" class="article-tag">#Sustentabilidade</a>
+                        <a href="#" class="article-tag">#Fotovoltaico</a>
+                        <a href="#" class="article-tag">#EnergiaLimpa</a>
+                    </div>
+
+                    <div class="article-actions">
+                        <a href="artigos.html" class="back-btn">← Voltar para Artigos</a>
+                        <div class="share-buttons">
+                            <a href="#" class="share-btn">📤 Compartilhar</a>
+                            <a href="#" class="share-btn">💾 Salvar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-widget">
+                    <h3>Sobre Nós</h3>
+                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
+                    <div class="social-links">
+                        <a href="#"><i>📘</i></a>
+                        <a href="#"><i>📷</i></a>
+                        <a href="#"><i>🐦</i></a>
+                        <a href="#"><i>📺</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Links Rápidos</h3>
+                    <ul class="categories-list">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="artigos.html">Artigos</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contato</h3>
+                    <p>Email: luizfernando@sustentamais.com</p>
+                    <p>Telefone: (61) 99999-9999</p>
+                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulador de ROI básico
+        function atualizarCalculadora() {
+            const consumo = parseFloat(document.getElementById('consumo').value) || 500;
+            const tarifa = parseFloat(document.getElementById('tarifa').value) || 0.75;
+            const investimento = parseFloat(document.getElementById('investimento').value) || 30000;
+            
+            // Cálculos simplificados
+            const economiaMensal = consumo * tarifa * 0.85; // Considera 85% de redução
+            const economiaAnual = economiaMensal * 12;
+            const payback = investimento / economiaAnual;
+            const roi = (economiaAnual / investimento) * 100;
+            
+            // Atualizar display
+            document.querySelector('.result-value').textContent = `R$ ${economiaAnual.toLocaleString('pt-BR', {maximumFractionDigits: 0})}`;
+            document.querySelector('.calculator-result div:last-child').innerHTML = 
+                `Payback: <strong>${payback.toFixed(1)} anos</strong> | ROI: <strong>${roi.toFixed(1)}% ao ano</strong>`;
+        }
+
+        // Atualizar calculadora quando inputs mudarem
+        document.querySelectorAll('.calculator-inputs input').forEach(input => {
+            input.addEventListener('input', atualizarCalculadora);
+        });
+
+        // Inicializar calculadora
+        atualizarCalculadora();
+    </script>
+</body>
+</html>
