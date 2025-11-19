@@ -1,1102 +1,490 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sustentabilidade | Nosso Planeta, Nosso Futuro</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #2E8B57;
-            --secondary-color: #4682B4;
-            --accent-color: #DAA520;
-            --light-color: #F5F5F5;
-            --dark-color: #2F4F4F;
-            --text-color: #333333;
-            --text-light: #FFFFFF;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--light-color);
-            scroll-behavior: smooth;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-light);
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo i {
-            margin-right: 10px;
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-
-        nav ul li a {
-            font-weight: 500;
-            transition: color 0.3s;
-            padding: 5px 0;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent-color);
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent-color);
-            transition: width 0.3s;
-        }
-
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-            color: var(--text-light);
-            text-align: center;
-            padding: 8rem 0;
-            margin-bottom: 3rem;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: var(--text-light);
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: #b8860b;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Main Content */
-        .main-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .posts {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .post-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .post-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .post-image {
-            height: 200px;
-            width: 100%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .post-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            transition: transform 0.3s;
-        }
-
-        .post-card:hover .post-image img {
-            transform: scale(1.05);
-        }
-
-        .post-content {
-            padding: 1.5rem;
-        }
-
-        .post-content h3 {
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
-        }
-
-        .post-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            color: #777;
-            margin-bottom: 1rem;
-        }
-
-        .read-more {
-            color: var(--secondary-color);
-            font-weight: 600;
-            display: inline-block;
-            margin-top: 1rem;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            background-color: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .sidebar-widget {
-            margin-bottom: 2rem;
-        }
-
-        .sidebar-widget h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--accent-color);
-        }
-
-        .categories-list, .popular-posts {
-            list-style: none;
-        }
-
-        .categories-list li, .popular-posts li {
-            margin-bottom: 0.8rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid #eee;
-        }
-
-        .categories-list li:last-child, .popular-posts li:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .categories-list a, .popular-posts a {
-            transition: color 0.3s;
-        }
-
-        .categories-list a:hover, .popular-posts a:hover {
-            color: var(--secondary-color);
-        }
-
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tag {
-            background-color: #f0f8ff;
-            color: var(--secondary-color);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            transition: all 0.3s;
-        }
-
-        .tag:hover {
-            background-color: var(--secondary-color);
-            color: white;
-        }
-
-        /* Newsletter */
-        .newsletter {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-light);
-            padding: 3rem 0;
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .newsletter h2 {
-            margin-bottom: 1rem;
-        }
-
-        .newsletter p {
-            max-width: 600px;
-            margin: 0 auto 1.5rem;
-        }
-
-        .newsletter-form {
-            display: flex;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 12px 15px;
-            border: none;
-            border-radius: 30px 0 0 30px;
-            outline: none;
-        }
-
-        .newsletter-form button {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 0 25px;
-            border-radius: 0 30px 30px 0;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .newsletter-form button:hover {
-            background-color: #b8860b;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark-color);
-            color: var(--text-light);
-            padding: 3rem 0 1.5rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-widget h3 {
-            color: var(--accent-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-        }
-
-        .footer-widget p {
-            margin-bottom: 1rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            transition: all 0.3s;
-        }
-
-        .social-links a:hover {
-            background-color: var(--accent-color);
-            transform: translateY(-5px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-        }
-
-        /* Páginas Internas */
-        .page-section {
-            margin-bottom: 3rem;
-        }
-
-        .page-section h2 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 0.5rem;
-        }
-
-        .back-btn {
-            display: inline-block;
-            background-color: var(--secondary-color);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin-top: 2rem;
-            transition: background-color 0.3s;
-        }
-
-        .back-btn:hover {
-            background-color: var(--primary-color);
-        }
-
-        /* Página Sobre */
-        .about-content {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-
-        .mission-vision {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .mission-box, .vision-box {
-            background: var(--light-color);
-            padding: 2rem;
-            border-radius: 10px;
-            border-left: 4px solid var(--accent-color);
-        }
-
-        /* Página Artigos */
-        .articles-content {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .article-featured {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 2rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-        }
-
-        .article-featured h3 {
-            color: white;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .article-category {
-            display: inline-block;
-            background: var(--accent-color);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .article-full {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .article-full-image {
-            height: 250px;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .article-full-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .article-full-content {
-            padding: 2rem;
-        }
-
-        .article-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        .article-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .article-tag {
-            background: #f0f8ff;
-            color: var(--secondary-color);
-            padding: 3px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-        }
-
-        /* Página Dicas */
-        .tips-content {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-
-        .tips-categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .tip-category {
-            background: var(--light-color);
-            padding: 2rem;
-            border-radius: 10px;
-            border-left: 4px solid var(--accent-color);
-        }
-
-        .tip-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .tips-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .tips-list li {
-            margin-bottom: 1rem;
-            padding: 1rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .tips-list li:hover {
-            transform: translateX(5px);
-        }
-
-        .tip-number {
-            display: inline-block;
-            background: var(--accent-color);
-            color: white;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 25px;
-            margin-right: 10px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        /* Página Contato */
-        .contact-content {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        @media (min-width: 768px) {
-            .contact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .contact-info {
-            background: var(--light-color);
-            padding: 2rem;
-            border-radius: 10px;
-        }
-
-        .contact-form {
-            background: var(--light-color);
-            padding: 2rem;
-            border-radius: 10px;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 1rem;
-            padding: 1.5rem 1rem;
-            margin-bottom: 1.5rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        @media (min-width: 480px) {
-            .contact-item {
-                flex-direction: row;
-                text-align: left;
-                align-items: flex-start;
-            }
-        }
-
-        .contact-icon {
-            background: var(--accent-color);
-            color: white;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        @media (max-width: 480px) {
-            .contact-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1rem;
-            }
-        }
-
-        .contact-details h4 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        @media (max-width: 480px) {
-            .form-group input,
-            .form-group textarea,
-            .form-group select {
-                padding: 10px;
-                font-size: 16px;
-            }
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary-color);
-        }
-
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-
-        .map-container {
-            margin-top: 2rem;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            height: 250px;
-        }
-
-        @media (min-width: 768px) {
-            .map-container {
-                height: 300px;
-            }
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Responsividade Geral */
-        @media (max-width: 992px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .articles-grid {
-                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            }
-            
-            .tips-categories {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            nav ul {
-                margin-top: 1rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            nav ul li {
-                margin: 0 0.8rem 0.5rem;
-            }
-            
-            .hero {
-                padding: 5rem 0;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .newsletter-form {
-                flex-direction: column;
-            }
-            
-            .newsletter-form input {
-                border-radius: 30px;
-                margin-bottom: 10px;
-            }
-            
-            .newsletter-form button {
-                border-radius: 30px;
-                padding: 12px;
-            }
-
-            .about-content,
-            .articles-content,
-            .tips-content,
-            .contact-content {
-                padding: 2rem;
-            }
-
-            .articles-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-info,
-            .contact-form {
-                padding: 1.5rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .posts {
-                grid-template-columns: 1fr;
-            }
-            
-            .mobile-menu {
-                display: block;
-                position: absolute;
-                top: 1rem;
-                right: 1rem;
-            }
-            
-            nav {
-                width: 100%;
-                display: none;
-            }
-            
-            nav.active {
-                display: block;
-            }
-            
-            nav ul {
-                flex-direction: column;
-                margin-top: 1rem;
-            }
-            
-            nav ul li {
-                margin: 0.5rem 0;
-            }
-
-            .btn {
-                padding: 10px 20px;
-                font-size: 1rem;
-            }
-
-            .back-btn {
-                width: 100%;
-                max-width: 300px;
-                text-align: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .contact-info,
-            .contact-form {
-                padding: 1rem;
-            }
-
-            .contact-item {
-                padding: 1rem 0.5rem;
-            }
-
-            .contact-details h4 {
-                font-size: 1rem;
-            }
-
-            .contact-details p {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .container {
-                width: 95%;
-                padding: 0 10px;
-            }
-
-            .logo {
-                font-size: 1.5rem;
-            }
-
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-
-            .about-content,
-            .articles-content,
-            .tips-content,
-            .contact-content {
-                padding: 1rem;
-            }
-        }
-
-        /* Estilo para navegação entre páginas */
-        .page-navigation {
-            text-align: center;
-            margin: 2rem 0;
-        }
-
-        .page-navigation a {
-            display: inline-block;
-            margin: 0 10px;
-            padding: 10px 20px;
-            background: var(--secondary-color);
-            color: white;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .page-navigation a:hover {
-            background: var(--primary-color);
-        }
-
-        .current-page {
-            background: var(--primary-color) !important;
-        }
-    </style>
+    <title>La Bella Pizza - Autêntica Pizza Italiana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Header -->
+    
+    <!-- Header CORRIGIDO  1--> 
     <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <i>🌍</i>
-                    <span>Sustenta+</span>
+        <div class="header-top">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-pizza-slice"></i>
                 </div>
-                <div class="mobile-menu">☰</div>
-                <nav>
-                    <ul>
-                        <li><a href="index.html">Início</a></li>
-                        <li><a href="sobre.html">Sobre</a></li>
-                        <li><a href="artigos.html">Artigos</a></li>
-                        <li><a href="dicas.html">Dicas</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                    </ul>
-                </nav>
+                <h1>La Bella Pizza</h1>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="container">
+                <div class="header-content">
+                    <nav>
+                        <ul>
+                            <li><a href="#inicio" class="nav-btn"><span>Início</span></a></li>
+                            <li><a href="#cardapio" class="nav-btn"><span>Cardápio</span></a></li>
+                            <li><a href="#promocoes" class="nav-btn"><span>Promoções</span></a></li>
+                            <li><a href="#sobre" class="nav-btn"><span>Sobre</span></a></li>
+                            <li><a href="#contato" class="nav-btn"><span>Contato</span></a></li>
+                            <li>
+                                <div class="cart-icon" id="cartIcon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span class="cart-count" id="cartCount">0</span>
+                                </div>
+                            </li>
+                            <!-- BOTÃO ENTRAR NA DIREITA -->
+                            <li class="auth-li">
+                                <div class="user-actions">
+                                    <button class="login-btn" id="loginBtn">
+                                        <i class="fas fa-user"></i> Entrar
+                                    </button>
+                                    <div class="user-menu" id="userMenu" style="display: none;">
+                                        <span id="userName">Usuário</span>
+                                        <button id="logoutBtn">Sair</button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Conteúdo da Página Inicial -->
-    <div id="home-page">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <h1>Nosso Planeta, Nosso Futuro</h1>
-                <p>Descubra como pequenas ações podem fazer uma grande diferença para um mundo mais sustentável e equilibrado.</p>
-                <a href="sobre.html" class="btn">Saiba Mais</a>
-            </div>
-        </section>
-
-        <!-- Conteúdo Principal -->
-        <div class="container">
-            <div class="main-content">
-                <!-- Posts -->
-                <div class="posts">
-                    <!-- Post 1 -->
-                    <article class="post-card">
-                        <div class="post-image">
-                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mãos segurando planta">
-                        </div>
-                        <div class="post-content">
-                            <h3>O que é Sustentabilidade?</h3>
-                            <div class="post-meta">
-                                <span>Por: Fernando Grimello</span>
-                                <span>15 Maio, 2025</span>
-                            </div>
-                            <p>Sustentabilidade é suprir as necessidades do presente sem comprometer a capacidade das gerações futuras de suprir as suas próprias necessidades.</p>
-                            <a href="artigos.html" class="read-more">Leia mais →</a>
-                        </div>
-                    </article>
-
-                    <!-- Post 2 -->
-                    <article class="post-card">
-                        <div class="post-image">
-                            <img src="https://images.unsplash.com/photo-1536939459926-301728717817?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Energia renovável e sustentabilidade">
-                        </div>
-                        <div class="post-content">
-                            <h3>Os Três Pilares da Sustentabilidade</h3>
-                            <div class="post-meta">
-                                <span>Por: Fernando Grimello</span>
-                                <span>10 Maio, 2025</span>
-                            </div>
-                            <p>Conheça os três pilares fundamentais: ambiental, social e econômico, e como eles se interconectam para criar um futuro sustentável.</p>
-                            <a href="artigos.html" class="read-more">Leia mais →</a>
-                        </div>
-                    </article>
-
-                    <!-- Post 3 -->
-                    <article class="post-card">
-                        <div class="post-image">
-                            <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Painéis solares representando sustentabilidade">
-                        </div>
-                        <div class="post-content">
-                            <h3>Sustentabilidade no Dia a Dia</h3>
-                            <div class="post-meta">
-                                <span>Por: Fernando Grimello</span>
-                                <span>5 Maio, 2025</span>
-                            </div>
-                            <p>Descubra práticas simples que você pode adotar no seu cotidiano para contribuir com um planeta mais saudável e equilibrado.</p>
-                            <a href="artigos.html" class="read-more">Leia mais →</a>
-                        </div>
-                    </article>
+    <!-- Modal de Login/Cadastro -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Entrar</button>
+                    <button class="auth-tab" data-tab="register">Cadastrar</button>
                 </div>
-
-                <!-- Sidebar -->
-                <aside class="sidebar">
-                    <div class="sidebar-widget">
-                        <h3>Categorias</h3>
-                        <ul class="categories-list">
-                            <li><a href="artigos.html">Meio Ambiente</a></li>
-                            <li><a href="artigos.html">Energia Renovável</a></li>
-                            <li><a href="artigos.html">Reciclagem</a></li>
-                            <li><a href="artigos.html">Consumo Consciente</a></li>
-                            <li><a href="artigos.html">Sustentabilidade Empresarial</a></li>
-                        </ul>
+                
+                <!-- Formulário de Login  1-->
+                <form class="auth-form active" id="loginForm">
+                    <h3>Bem-vindo de volta!</h3>
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail</label>
+                        <input type="email" id="loginEmail" required>
                     </div>
-
-                    <div class="sidebar-widget">
-                        <h3>Posts Populares</h3>
-                        <ul class="popular-posts">
-                            <li><a href="artigos.html">10 Dicas para Reduzir seu Lixo</a></li>
-                            <li><a href="artigos.html">Energia Solar: Vale a Pena?</a></li>
-                            <li><a href="artigos.html">Como Fazer Compostagem em Casa</a></li>
-                            <li><a href="artigos.html">Guia de Consumo Consciente</a></li>
-                        </ul>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" required>
                     </div>
-
-                    <div class="sidebar-widget">
-                        <h3>Tags</h3>
-                        <div class="tag-cloud">
-                            <a href="artigos.html" class="tag">Reciclagem</a>
-                            <a href="artigos.html" class="tag">Energia</a>
-                            <a href="artigos.html" class="tag">Água</a>
-                            <a href="artigos.html" class="tag">Alimentação</a>
-                            <a href="artigos.html" class="tag">Transporte</a>
-                            <a href="artigos.html" class="tag">Consumo</a>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-
-        <!-- Newsletter -->
-        <section class="newsletter">
-            <div class="container">
-                <h2>Assine Nossa Newsletter</h2>
-                <p>Receba dicas, notícias e informações sobre sustentabilidade diretamente no seu e-mail.</p>
-                <form class="newsletter-form">
-                    <input type="email" placeholder="Seu melhor e-mail" required>
-                    <button type="submit">Assinar</button>
+                    <button type="submit" class="auth-submit-btn">Entrar</button>
+                    <p class="auth-switch">Não tem conta? <a href="#" class="switch-to-register">Cadastre-se</a></p>
                 </form>
-            </div>
-        </section>
 
-        <!-- Navegação entre páginas -->
-        <div class="container">
-            <div class="page-navigation">
-                <a href="index.html" class="current-page">1</a>
-                <a href="sobre.html">2</a>
-                <a href="artigos.html">3</a>
-                <a href="dicas.html">4</a>
-                <a href="contato.html">5</a>
+                <!-- Formulário de Cadastro -->
+                <form class="auth-form" id="registerForm">
+                    <h3>Crie sua conta</h3>
+                    <div class="form-group">
+                        <label for="registerName">Nome completo</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">E-mail</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Telefone</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAddress">Endereço completo</label>
+                        <textarea id="registerAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Senha</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmar senha</label>
+                        <input type="password" id="registerConfirmPassword" required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn">Cadastrar</button>
+                    <p class="auth-switch">Já tem conta? <a href="#" class="switch-to-login">Faça login</a></p>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-widget">
-                    <h3>Sobre Nós</h3>
-                    <p>Nosso blog é dedicado a promover a sustentabilidade e conscientizar sobre a importância de cuidar do nosso planeta para as gerações futuras.</p>
-                    <div class="social-links">
-                        <a href="#"><i>📘</i></a>
-                        <a href="#"><i>📷</i></a>
-                        <a href="#"><i>🐦</i></a>
-                        <a href="#"><i>📺</i></a>
-                    </div>
+    <!-- Modal de Aviso de Login -->
+    <div class="modal" id="loginRequiredModal">
+        <div class="modal-content login-required-modal">
+            <div class="login-required-content">
+                <div class="login-required-icon">
+                    <i class="fas fa-lock"></i>
                 </div>
-
-                <div class="footer-widget">
-                    <h3>Links Rápidos</h3>
-                    <ul class="categories-list">
-                        <li><a href="index.html">Início</a></li>
-                        <li><a href="sobre.html">Sobre</a></li>
-                        <li><a href="artigos.html">Artigos</a></li>
-                        <li><a href="dicas.html">Dicas</a></li>
-                        <li><a href="contato.html">Contato</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-widget">
-                    <h3>Contato</h3>
-                    <p>Email: fernandogrimello@sustentamais.com</p>
-                    <p>Telefone: (61) 99999-9999</p>
-                    <p>Endereço: Asa Sul, 113 - Brasília, DF</p>
+                <h3>Cadastro Necessário</h3>
+                <p>Para fazer pedidos e acessar todas as funcionalidades, você precisa estar cadastrado.</p>
+                <div class="login-required-actions">
+                    <button class="login-required-btn primary" id="goToLoginBtn">Fazer Cadastro/Login</button>
+                    <button class="login-required-btn secondary" id="continueBrowsingBtn">Continuar Navegando</button>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div class="footer-bottom">
-                <p>&copy; 2025 Sustenta+ - Todos os direitos reservados</p>
+    <!-- Carrinho de Compras -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Seu Carrinho</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Itens do carrinho serão adicionados aqui dinamicamente -->
+        </div>
+        <div class="cart-total" id="cartTotal">Total: R$ 0,00</div>
+        <button class="checkout-btn" id="checkoutBtn">Finalizar Pedido</button>
+        <button class="whatsapp-btn" id="whatsappBtn">
+            <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+        </button>
+    </div>
+
+    <!-- Modal de Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="Pizza">
+                </div>
+                <div class="modal-info">
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-ingredients">
+                        <h4>Ingredientes:</h4>
+                        <div class="ingredients-list" id="modalIngredients">
+                            <!-- Ingredientes serão adicionados aqui dinamicamente -->
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="add-to-cart-btn" id="modalAddToCart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h2>Autêntica Pizza Italiana</h2>
+            <p>Forno a lenha, ingredientes frescos e o verdadeiro sabor da Itália</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="cardapio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Especialidades da Casa</h2>
+            </div>
+            <div class="menu-vertical">
+                <!-- Produto 1 - Margherita -->
+                <div class="menu-item-vertical" id="produto1" data-product-id="1">
+                    <div class="menu-item-image">
+                        <img src="img/PizzaMarguerita.jpg" alt="Pizza Margherita">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-title" id="nomeProduto1">Margherita</h3>
+                            <p class="item-description">Massa fina e crocante, molho de tomate italiano, mussarela de búfala fresca, manjericão e azeite extra virgem. A clássica pizza italiana em sua forma mais autêntica.</p>
+                        </div>
+                        <div class="item-footer">
+                            <p class="item-price" id="precoProduto1">R$ 42,90</p>
+                            <span class="item-status in-stock" id="statusProduto1">Saiba Mais</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 - Pepperoni -->
+                <div class="menu-item-vertical" id="produto2" data-product-id="2">
+                    <div class="menu-item-image">
+                        <img src="img/Pepperoni.jpg" alt="Pizza Pepperoni">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-title" id="nomeProduto2">Pepperoni</h3>
+                            <p class="item-description">Massa tradicional, molho de tomate caseiro, pepperoni italiano, mussarela especial e orégano. Perfeita para quem ama sabores intensos e marcantes.</p>
+                        </div>
+                        <div class="item-footer">
+                            <p class="item-price" id="precoProduto2">R$ 48,50</p>
+                            <span class="item-status in-stock" id="statusProduto2">Saiba Mais</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 - Quatro Queijos -->
+                <div class="menu-item-vertical" id="produto3" data-product-id="3">
+                    <div class="menu-item-image">
+                        <img src="img/Pizza-Quatro-Queijos.jpg" alt="Pizza Quatro Queijos">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-title" id="nomeProduto3">Quatro Queijos</h3>
+                            <p class="item-description">Massa fina, molho branco especial, mussarela, gorgonzola, parmesão e provolone. Uma harmonização perfeita de queijos selecionados.</p>
+                        </div>
+                        <div class="item-footer">
+                            <p class="item-price" id="precoProduto3">R$ 52,90</p>
+                            <span class="item-status in-stock" id="statusProduto3">Saiba Mais</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Avaliações -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Avaliações dos Clientes</h2>
+            </div>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-info">
+                            <h4>Maria Silva</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"A melhor pizza que já comi! A massa é perfeita e os ingredientes são de altíssima qualidade. Recomendo a Margherita!"</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">J</div>
+                        <div class="review-info">
+                            <h4>João Santos</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Ambiente acolhedor e pizzas deliciosas. A Pepperoni é incrível, com um sabor autêntico que lembra a Itália."</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-info">
+                            <h4>Ana Costa</h4>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"A Quatro Queijos é divina! A combinação de queijos é perfeita e a massa no ponto certo. Voltarei com certeza!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO DE PROMOÇÕES -->
+    <section class="promo-section" id="promocoes">
+        <div class="container">
+            <div class="promo-content">
+                <h2 class="promo-title">🍕 Promozione Speciale! 🍕</h2>
+                <p class="promo-subtitle">Ofertas especiais em pizzas selecionadas. Sabores incríveis com descontos exclusivos!</p>
+                
+                <div class="promo-grid">
+                    <!-- Promo 1 - Margherita Classica -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/PizzaMarguerita.jpg" alt="Margherita Classica"></div>
+                        <h3>Margherita Classica</h3>
+                        <p>Massa fina, molho de tomate italiano, mussarela fresca e manjericão</p>
+                        <div class="promo-price">R$ 39,90</div>
+                        <button class="promo-btn" data-product-id="4">Pedir Agora</button>
+                    </div>
+                    
+                    <!-- Promo 2 - Pepperoni Supreme -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/PepperoniSupreme.jpg" alt="Pepperoni Supreme"></div>
+                        <h3>Pepperoni Supreme</h3>
+                        <p>Pepperoni italiano, mussarela especial, orégano e molho caseiro</p>
+                        <div class="promo-price">R$ 45,50</div>
+                        <button class="promo-btn" data-product-id="5">Pedir Agora</button>
+                    </div>
+                    
+                    <!-- Promo 3 - Calabresa Acebolada -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/CalabresaAcebolada.jpg" alt="Calabresa Acebolada"></div>
+                        <h3>Calabresa Acebolada</h3>
+                        <p>Calabresa especial, cebola roxa, mussarela e azeitonas</p>
+                        <div class="promo-price">R$ 43,90</div>
+                        <button class="promo-btn" data-product-id="6">Pedir Agora</button>
+                    </div>
+                    
+                    <!-- Promo 4 - Frango Catupiry -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/frangoCatupiry.jpg" alt="Frango Catupiry"></div>
+                        <h3>Frango Catupiry</h3>
+                        <p>Frango desfiado, catupiry cremoso, milho e mussarela</p>
+                        <div class="promo-price">R$ 47,90</div>
+                        <button class="promo-btn" data-product-id="7">Pedir Agora</button>
+                    </div>
+
+                    <!-- Promo 5 - Basca -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/Basca.jpeg" alt="Basca"></div>
+                        <h3>Basca</h3>
+                        <p>Sabor especial da casa com ingredientes selecionados</p>
+                        <div class="promo-price">R$ 47,90</div>
+                        <button class="promo-btn" data-product-id="8">Pedir Agora</button>
+                    </div>
+
+                    <!-- Promo 6 - Alho-Poró com Bacon -->
+                    <div class="promo-card">
+                        <div class="promo-icon"><img class="imagemPromoção" src="img/Alho-Poró com Bacon.jpg" alt="Alho-Poró com Bacon"></div>
+                        <h3>Alho-Poró com Bacon</h3>
+                        <p>Alho-poró caramelizado, bacon crocante e queijos especiais</p>
+                        <div class="promo-price">R$ 47,90</div>
+                        <button class="promo-btn" data-product-id="9">Pedir Agora</button>
+                    </div>
+                </div>
+                
+                <div class="unidades-container">
+                    <h3 class="unidades-title">Unidades Participantes</h3>
+                    <div class="unidades-grid">
+                        <div class="unidade-card" data-location="Asa Sul, Bloco B, 413, Brasília">
+                            <div class="unidade-nome">Asa Sul</div>
+                            <div class="unidade-normal">Bloco B, 413</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Asa Norte, Brasília" data-promo="true">
+                            <div class="unidade-nome">Asa Norte</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Guará, QE 24 Bloco B, Brasília">
+                            <div class="unidade-nome">Guará</div>
+                            <div class="unidade-normal">Qe 24 Bloco B</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Lago Sul, Brasília" data-promo="true">
+                            <div class="unidade-nome">Lago Sul</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Núcleo Bandeirante, Avenida Principal, Brasília">
+                            <div class="unidade-nome">Núcleo Bandeirante</div>
+                            <div class="unidade-normal">Av. Principal</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Águas Claras, Brasília" data-promo="true">
+                            <div class="unidade-nome">Águas Claras</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Taguatinga, QND 16 Lote C, Brasília">
+                            <div class="unidade-nome">Taguatinga Norte</div>
+                            <div class="unidade-normal">Qnd 16 lote C</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Sobradinho, Brasília" data-promo="true">
+                            <div class="unidade-nome">Sobradinho</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Ceilândia, Brasília" data-promo="true">
+                            <div class="unidade-nome">Ceilândia</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                        <div class="unidade-card" data-location="Gama, Brasília" data-promo="true">
+                            <div class="unidade-nome">Gama</div>
+                            <div class="unidade-promo">Novembro</div>
+                            <div>R$ 30,00 OFF</div>
+                            <div class="map-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>La Nostra Storia</h2>
+                    <p>Há mais de 20 anos, a La Bella Pizza traz para Brasília a autêntica pizza italiana, preparada em forno a lenha com ingredientes importados da Itália e receitas tradicionais da nonna.</p>
+                    <p>Nossa missão é proporcionar uma experiência gastronômica única, onde cada pizza conta uma história e cada sabor transporta nossos clientes para as encantadoras ruas da Itália.</p>
+                    <p>Venha nos visitar e descubra por que somos referência em pizza artesanal na região!</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Forno a lenha">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>La Bella Pizza</h3>
+                    <p style="color: #BDC3C7; margin-bottom: 20px;">Autêntica pizza italiana em um ambiente acolhedor e familiar. Tradição e sabor em cada fatia.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://web.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                       
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Horários</h3>
+                    <ul>
+                        <li><i class="far fa-clock"></i> Terça a Quinta: 18h às 23h</li>
+                        <li><i class="far fa-clock"></i> Sexta e Sábado: 18h às 00h</li>
+                        <li><i class="far fa-clock"></i> Domingo: 18h às 22h</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contatto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Asa Sul, 413 - Brasília</li>
+                        <li><i class="fas fa-phone"></i> (61) 5555-6789</li>
+                        <li><i class="fas fa-envelope"></i> ciao@labellapizza.com.br</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 La Bella Pizza - Tutti i diritti riservati | Buon Appetito! 🍕</p>
             </div>
         </div>
     </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
